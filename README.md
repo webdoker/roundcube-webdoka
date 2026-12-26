@@ -1,37 +1,37 @@
 # Webdoka Modern
 
-Бета-оформление и плагин для Roundcube 1.6.22.
+Beta skin and plugin for Roundcube 1.6.22.
 
-Скин `webdoka_modern` и плагин `webdoka_modern` ставятся вместе. Плагин включает интерфейс Modern, цветные ярлыки, поиск по адресу, карточки контактов и блокировку отправителя.
+Install the `webdoka_modern` skin and the `webdoka_modern` plugin together. The plugin enables the Modern interface, colored labels, address search, contact cards, and sender blocking.
 
-## Что нужно
+## Requirements
 
-- Roundcube 1.6.22 и тема Elastic. Поиск по контактам подменяет обработчики только этой сборки: на другой версии остаётся штатный поиск.
-- Плагин `managesieve`, если нужна блокировка отправителя и ярлыки через фильтры. Подключение рассчитано на ManageSieve по TLS.
-- Для раздела «Почтовый ящик» нужна панель Mailu по адресу `/admin/`. Без Mailu этот раздел не появляется, остальная почта работает.
+- Roundcube 1.6.22 and the Elastic theme. Contact search replaces handlers only for this build. On another version, Roundcube keeps the stock search.
+- The `managesieve` plugin, if you need sender blocking and labels through filters. The connection expects ManageSieve over TLS.
+- For the Mailbox section, a Mailu admin panel at `/admin/`. Without Mailu, that section stays hidden and the rest of the mail UI still works.
 
-Это бета. Интерфейс на русском.
+This is a beta. Standard Roundcube screens follow the language selected in the account. Custom Modern labels are mostly in Russian. A few blocklist and filter-set messages also have English text.
 
-## Установка
+## Installation
 
-Скопируйте каталоги из архива:
+Copy the directories from the archive:
 
 ```text
 skins/webdoka_modern    ->  <roundcube>/skins/webdoka_modern
 plugins/webdoka_modern  ->  <roundcube>/plugins/webdoka_modern
 ```
 
-В `config/config.inc.php`:
+In `config/config.inc.php`:
 
 ```php
 $config['skin'] = 'webdoka_modern';
 $config['plugins'][] = 'webdoka_modern';
 ```
 
-Плагин `managesieve` должен быть включён раньше, если используются блокировка и ярлыки.
+Enable `managesieve` before `webdoka_modern` if you use blocking and labels.
 
-После входа откройте настройки, раздел оформления: цвет и логотип. Логотип Webdoka уже лежит в скине, отдельно загружать его не нужно.
+After login, open Settings and the appearance section to change the color and logo. The Webdoka logo is already in the skin.
 
-## Лицензия
+## License
 
-Оформление основано на Elastic, автор Aleksander Machniak. Лицензия оформления: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Авторы указаны в `skins/webdoka_modern/beta-credits.html`.
+The skin is based on Elastic by Aleksander Machniak. Skin license: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Authors are listed in `skins/webdoka_modern/beta-credits.html`.
