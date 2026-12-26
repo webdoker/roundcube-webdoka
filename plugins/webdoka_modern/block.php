@@ -98,8 +98,8 @@ trait WdBlock {
           if($addr===$v||str_ends_with($addr,'@'.$v))$move[]=$uid;
         }
         if(count($move)>200||($move&&!$r->storage->move_message($move,'Junk','INBOX')))throw new Exception();
-        $out['history']='Перемещено прежних писем: '.count($move);
-      }catch(Throwable $err){$out['history']='Правило сохранено. Проверьте прежние письма вручную (лимит 200).';}
+        $out['history']=$this->gettext(['name'=>'history_moved','vars'=>['count'=>count($move)]]);
+      }catch(Throwable $err){$out['history']=$this->gettext('history_manual');}
     }
    }catch(Throwable $e){$out['stage']=$stage;error_log('WD block '.$stage.' '.get_class($e).' line '.$e->getLine());}
    $r->output->command('plugin.wdBlockResult',$out);$r->output->send();

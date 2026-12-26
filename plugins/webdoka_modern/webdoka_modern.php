@@ -5,10 +5,11 @@ require_once __DIR__.'/cards.php';
 class webdoka_modern extends rcube_plugin {
     use WebdokaLabels, WdBlock, WdCards;
     private $beta=false;
-    private const COLORS=['#125bdc'=>'Синий','#08766b'=>'Бирюзовый','#6941c6'=>'Фиолетовый','#ad345f'=>'Малиновый','#ad490e'=>'Терракотовый','#40516b'=>'Графитовый'];
+    private const COLORS=['#125bdc'=>'color_blue','#08766b'=>'color_teal','#6941c6'=>'color_violet','#ad345f'=>'color_crimson','#ad490e'=>'color_terracotta','#40516b'=>'color_graphite'];
     public function init() {
         $r=rcmail::get_instance();
         if (!$r->user || !$r->user->get_username() || $r->config->get('skin') !== 'webdoka_modern') return;
+        $this->add_texts('localization/', true);
         require __DIR__ . '/pilot.php';
         $this->beta=true;
         if($r->task==='mail')$this->register_action('plugin.wdLookup',[$this,'wdLookup']);
@@ -100,15 +101,17 @@ class webdoka_modern extends rcube_plugin {
         if ($a['section']!=='general') return $a;
         $c=rcmail::get_instance()->config;
         $colors='';
-        foreach(self::COLORS as $hex=>$name) {
+        foreach(self::COLORS as $hex=>$key) {
+            $name=htmlspecialchars($this->gettext($key),ENT_QUOTES,'UTF-8');
             $checked=$hex===$c->get('wd_color','#125bdc')?' checked':'';
             $colors.="<label title='$name' style='margin:5px'><input type='radio' name='_wd_color' value='$hex' aria-label='$name' style='accent-color:$hex;width:22px;height:22px;vertical-align:middle'$checked> <span style='color:$hex'>$name</span></label> ";
         }
-        $a['blocks']['wd_style']=['name'=>'Webdoka · Оформление','options'=>[
-          'wd_version'=>['title'=>'Версия интерфейса','content'=>'Webdoka Modern 2.0 β · Цветные ярлыки, быстрый поиск по адресу и ответы под письмом.'],
-          'wd_color'=>['title'=>'Цвет интерфейса','content'=>$colors],
-          'wd_logo'=>['title'=>'Логотип','content'=>'<div id="wd-custom"><img alt="Логотип" width="92" height="92" style="object-fit:contain"><input type="hidden" name="_wd_logo" value="keep"><input type="file" accept="image/png,image/jpeg" aria-label="Загрузить логотип" style="display:block;max-width:100%"><small role="status">PNG или JPG до 2 МБ. Лучше квадратное изображение.</small><div style="margin-top:10px"><button type="button" class="btn btn-secondary" data-mode="hide">Скрыть</button> <button type="button" class="btn btn-secondary" data-mode="default">Вернуть Webdoka</button></div><p style="margin-top:10px">После сохранения обновите вкладку почты.</p></div>'],
-          'wd_site'=>['title'=>'<label for="wd-site">Ссылка</label>','content'=>'<input id="wd-site" class="form-control" style="width:100%;max-width:440px" type="url" name="_wd_site" maxlength="2048" placeholder="https://webdoka.ru/" value="'.htmlspecialchars($c->get('wd_site','https://webdoka.ru/'),ENT_QUOTES,'UTF-8').'"><small style="display:block">Сайт по нажатию на логотип слева вверху. Оставьте поле пустым для возврата к Webdoka.</small>']
+        $t=fn($key)=>htmlspecialchars($this->gettext($key),ENT_QUOTES,'UTF-8');
+        $a['blocks']['wd_style']=['name'=>$this->gettext('appearance'),'options'=>[
+          'wd_version'=>['title'=>$this->gettext('ui_version'),'content'=>$this->gettext('ui_version_text')],
+          'wd_color'=>['title'=>$this->gettext('ui_color'),'content'=>$colors],
+          'wd_logo'=>['title'=>$this->gettext('logo'),'content'=>'<div id="wd-custom"><img alt="'.$t('logo_alt').'" width="92" height="92" style="object-fit:contain"><input type="hidden" name="_wd_logo" value="keep"><input type="file" accept="image/png,image/jpeg" aria-label="'.$t('upload_logo').'" style="display:block;max-width:100%"><small role="status">'.$t('logo_hint').'</small><div style="margin-top:10px"><button type="button" class="btn btn-secondary" data-mode="hide">'.$t('hide').'</button> <button type="button" class="btn btn-secondary" data-mode="default">'.$t('restore_logo').'</button></div><p style="margin-top:10px">'.$t('logo_reload').'</p></div>'],
+          'wd_site'=>['title'=>'<label for="wd-site">'.$t('site_link').'</label>','content'=>'<input id="wd-site" class="form-control" style="width:100%;max-width:440px" type="url" name="_wd_site" maxlength="2048" placeholder="https://webdoka.ru/" value="'.htmlspecialchars($c->get('wd_site','https://webdoka.ru/'),ENT_QUOTES,'UTF-8').'"><small style="display:block">'.$t('site_help').'</small>']
         ]];
         return $a;
     }
@@ -120,7 +123,7 @@ class webdoka_modern extends rcube_plugin {
             if ($url==='') $url='https://webdoka.ru/';
             $parts=parse_url($url);
             if (strlen($url)>2048 || !filter_var($url,FILTER_VALIDATE_URL) || !in_array(strtolower($parts['scheme']??''),['http','https'],true) || empty($parts['host']) || isset($parts['user']) || isset($parts['pass']) || str_contains($url,chr(92))) {
-                return ['abort'=>true,'message'=>'Укажите ссылку с https:// или http:// без логина и пароля.']+$a;
+                return ['abort'=>true,'message'=>$this->gettext('site_invalid')]+$a;
             }
             $a['prefs']['wd_site']=$url;
         }

@@ -79,7 +79,11 @@ trait WdCards {
         if(!is_string($v)||strlen($v)>8192||str_contains($v,chr(0)))throw new Exception();
         return strtr($v,["\r\n"=>'\\n',"\r"=>'\\n',"\n"=>'\\n','\\'=>'\\\\',','=>'\\,',';'=>'\\;']);
     }
-    private const WD_TYPES=['X-ABDATE'=>'Дата','X-SOCIALPROFILE'=>'Соцсеть','X-ICQ'=>'ICQ','X-AIM'=>'AIM','X-TELEGRAM'=>'Telegram','X-WHATSAPP'=>'WhatsApp','X-WD-FIELD'=>'Своё поле','X-ABRELATEDNAMES'=>'Связь','X-WD-ORIGINAL-EMAIL'=>'Исходный email'];
+    private const WD_TYPES=['X-ABDATE'=>'type_date','X-SOCIALPROFILE'=>'type_social','X-ICQ'=>'ICQ','X-AIM'=>'AIM','X-TELEGRAM'=>'Telegram','X-WHATSAPP'=>'WhatsApp','X-WD-FIELD'=>'type_custom','X-ABRELATEDNAMES'=>'type_relation','X-WD-ORIGINAL-EMAIL'=>'type_original_email'];
+    private function wdTypeName($key){
+        $name=self::WD_TYPES[$key]??$key;
+        return str_starts_with($name,'type_')?$this->gettext($name):$name;
+    }
     private function wdExtra($raw){
         $labels=[];$result=[];$lines=$this->wdLines($raw);
         foreach($lines as $l){
@@ -88,8 +92,8 @@ trait WdCards {
         }
         foreach($lines as $i=>$l){
             [$g,$k,$v]=$this->wdPart($l);
-            $field=self::WD_TYPES[$k]??null;
-            $kind=['EMAIL'=>'Email','TEL'=>'Телефон','URL'=>'Сайт','ADR'=>'Адрес','IMPP'=>'Мессенджер'][$k]??null;
+            $field=isset(self::WD_TYPES[$k])?$this->wdTypeName($k):null;
+            $kind=['EMAIL'=>$this->gettext('kind_email'),'TEL'=>$this->gettext('kind_phone'),'URL'=>$this->gettext('kind_url'),'ADR'=>$this->gettext('kind_address'),'IMPP'=>$this->gettext('kind_im')][$k]??null;
             if(!$field&&!$kind)continue;
             $title=$labels[$g]??'';
             if(!$title&&$k==='X-SOCIALPROFILE'&&preg_match('/;type=([^;:]+)/i',$l,$m))$field.=' · '.$m[1];
@@ -104,7 +108,9 @@ trait WdCards {
         if((string)$o->get_env('source')==='0'||$r->action==='add'){
             try{
                 $raw=$id?$this->wdRaw($id):'';
-                $o->set_env('wd_card_data',['hash'=>hash('sha256',$raw),'fields'=>$this->wdExtra($raw),'types'=>self::WD_TYPES]);
+                $types=[];
+                foreach(array_keys(self::WD_TYPES) as $key)$types[$key]=$this->wdTypeName($key);
+                $o->set_env('wd_card_data',['hash'=>hash('sha256',$raw),'fields'=>$this->wdExtra($raw),'types'=>$types]);
             }catch(Throwable $e){}
         }
         return $args;
@@ -190,7 +196,7 @@ trait WdCards {
         }catch(Throwable $e){
             if($tx)$db->rollbackTransaction();
             error_log('WD cards '.get_class($e).' line '.$e->getLine());
-            $a['message']='Карточка не сохранена. Откройте её заново и проверьте поля.';
+            $a['message']=$this->gettext('card_save_failed');
         }
         return $a;
     }

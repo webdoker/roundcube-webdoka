@@ -48,11 +48,11 @@ window.addEventListener('load',()=>{
  const mark=area?.querySelector('.header a.markmessage'),source=mark?.closest('#toolbar-menu,#mailtoolbar');
  if(!list||!source||!window.UI?.popup_init||!document.querySelector('#messagelist'))return;
  const bar=document.createElement('div'),center=document.createElement('div');
- bar.id='wd-reader-actions';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label','Действия с письмом');
+ bar.id='wd-reader-actions';bar.setAttribute('role','toolbar');bar.setAttribute('aria-label',wdT('message_actions'));
  center.className='wd-reader-center';
  const arrow=(next)=>{
    const b=document.createElement('button');
-   b.type='button';b.title=next?'Следующее письмо':'Предыдущее письмо';
+   b.type='button';b.title=next?wdT('next_message'):wdT('prev_message');
    b.setAttribute('aria-label',b.title);
    b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="'+(next?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')+'"/></svg>';
    b.onclick=()=>{
@@ -108,7 +108,7 @@ window.addEventListener('load',()=>{
  if(contacts){
    const link=document.createElement('a');
    link.className='wd-folders';link.href=rc.url('settings/folders');
-   link.title='Управление папками';link.innerHTML='<span class="inner">Папки</span>';
+   link.title=wdT('manage_folders');link.innerHTML='<span class="inner">'+wdT('folders')+'</span>';
    if(rc.env.task==='settings'&&rc.env.action==='folders')link.setAttribute('aria-current','page');
    contacts.after(link);
  }
@@ -128,7 +128,7 @@ window.addEventListener('load',()=>{
    const inline=fits&&state.inline&&!panel.matches('.mini,.large');
    const btn=state.button;
    btn.hidden=!fits||panel.matches('.mini,.large');
-   btn.title=inline?'Открыть в плавающем окне':'Вернуть под письмо';
+   btn.title=inline?wdT('float_window'):wdT('dock_under');
    btn.setAttribute('aria-label',btn.title);
    btn.textContent=inline?'↗':'↙';
    slot.hidden=!inline;

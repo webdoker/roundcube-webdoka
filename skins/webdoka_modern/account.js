@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  })();
  const entry=document.createElement('li');
  entry.className='wd-mailbox';
- entry.innerHTML='<a href="./?_task=settings&amp;_wdaccount=1"><span>Почтовый ящик</span></a>';
+ entry.innerHTML='<a href="./?_task=settings&amp;_wdaccount=1"><span>'+wdT('mailbox')+'</span></a>';
  menu.append(entry);
  if(new URLSearchParams(location.search).get('_wdaccount')!=='1')return;
  const list=document.querySelector('#layout-list'),content=document.querySelector('#layout-content');
@@ -22,8 +22,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  entry.firstChild.setAttribute('aria-current','page');
  const section=document.createElement('nav');
  section.className='wd-account';
- section.setAttribute('aria-label','Почтовый ящик');
- list.querySelector('.header-title').textContent='Почтовый ящик';
+ section.setAttribute('aria-label',wdT('mailbox'));
+ list.querySelector('.header-title').textContent=wdT('mailbox');
  list.querySelector('.scroller').replaceChildren(section);
  const title=content.querySelector('.header-title');
  const frame=document.createElement('iframe');
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(!node)return;
    const back=document.createElement('button');
    back.className='wd-account-back';back.type='button';
-   back.setAttribute('aria-label','Назад');back.textContent='←';
+   back.setAttribute('aria-label',wdT('back'));back.textContent='←';
    node.before(back);
    back.onclick=fn;
  };
@@ -94,13 +94,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  };
  const asset=document.querySelector('script[src*="/account.js"]').src;
  for(const [label,path,icon,id] of [
-   ['Отображаемое имя','user/settings','user','displayed_name'],
-   ['Пароль','user/password','lock'],
-   ['Антиспам','user/settings','shield-alt','spam_enabled'],
-   ['Пересылка','user/settings','share','forward_enabled'],
-   ['Автоответчик','user/reply','reply'],
-   ['Токены доступа','token/list','key'],
-   ['Подключение устройств','client','mobile-alt']
+   [wdT('display_name'),'user/settings','user','displayed_name'],
+   [wdT('password'),'user/password','lock'],
+   [wdT('antispam'),'user/settings','shield-alt','spam_enabled'],
+   [wdT('forwarding'),'user/settings','share','forward_enabled'],
+   [wdT('autoresponder'),'user/reply','reply'],
+   [wdT('access_tokens'),'token/list','key'],
+   [wdT('devices'),'client','mobile-alt']
  ]){
    const a=document.createElement('a');
    a.href=adminRoot+'/'+path+(id?'#'+id:'');
@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(logo){
    logo.setAttribute('href','./');
    logo.removeAttribute('target');
-   logo.title='Перейти в почту';
+   logo.title=wdT('go_mail');
    logo.setAttribute('aria-label',logo.title);
  }
  const site=document.getElementById('wd-site');

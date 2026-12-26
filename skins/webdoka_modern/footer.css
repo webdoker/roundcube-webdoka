@@ -23,7 +23,8 @@
    display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;width:100%;max-width:none;
    margin:0;padding:0;color:var(--ink);font:500 13px/1.4 system-ui;
  }
- #layout #layout-sidebar #quotadisplay:before{content:"Хранилище";font:inherit;width:auto;margin:0;color:var(--muted)}
+ #layout #layout-sidebar #quotadisplay:before{content:"Storage";font:inherit;width:auto;margin:0;color:var(--muted)}
+html[lang^="ru"] #layout #layout-sidebar #quotadisplay:before{content:"Хранилище"}
  #layout #layout-sidebar #quotadisplay .count{font:600 13px/1.4 system-ui;color:var(--ink);margin:0;padding:0;width:auto}
  #layout #layout-sidebar #quotadisplay .bar{grid-column:1/-1;width:100%;height:5px;padding:0;margin:0;border:none;background:#dfe6f3;border-radius:6px;overflow:hidden}
  #layout #layout-sidebar #quotadisplay .bar .value{display:block;height:100%;background:var(--blue);border-radius:6px}

@@ -43,7 +43,8 @@ dialog.wt::backdrop{background:#1b305233}
 .wt-sieve label{display:inline-flex}
 @media(max-width:1049px){.wt label,.wt button,.wt-list button,.wt-sieve label{min-height:44px}.wt-find{padding:10px}.wt-tool{min-height:40px}}
 @media(max-width:1350px){#layout-content>.header .wt-tool span{display:none}}
-.skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Версия 2.0 β" !important}
+.skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Version 2.0 β" !important}
+html[lang^="ru"] .skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Версия 2.0 β" !important}
 #layout-content .wt-phone{display:none}
 html:is(.layout-phone,.layout-small) #layout-content .header>.wt-phone{display:inline-flex;min-width:44px}
 html:is(.layout-phone,.layout-small) .wt-desktop{display:none!important}

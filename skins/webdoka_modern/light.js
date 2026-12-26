@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const list=document.querySelector('#messagelist'),sidebar=document.querySelector('#folderlist-content');
  if(!list||!sidebar||!window.rcmail)return;
  const write=document.createElement('button');
- write.id='wd-write';write.type='button';write.textContent='Написать';
+ write.id='wd-write';write.type='button';write.textContent=wdT('compose');
  write.onclick=()=>rcmail.command('compose','',write);
  sidebar.before(write);
  document.body.classList.add("wd-inbox");
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const media=window.matchMedia('(min-width:1050px)');
  function wide(value){
  document.body.classList.toggle('wd-wide',value&&media.matches);
- toggle.textContent=value?'Предпросмотр':'Весь список';
+ toggle.textContent=value?wdT('preview'):wdT('full_list');
  toggle.setAttribute('aria-pressed',String(!value));
  }
  toggle.onclick=()=>wide(!document.body.classList.contains('wd-wide'));
@@ -42,21 +42,21 @@ document.addEventListener('DOMContentLoaded',function(){
  url.searchParams.set('_extwin','1');
  const previous=dock;
  if(previous)previous.style.visibility='hidden';
- const title=params?._reply_uid?(params._all?'Ответить всем':'Ответ'):(params?._forward_uid?'Пересылка':'Новое письмо');
+ const title=params?._reply_uid?(params._all?wdT('reply_all'):wdT('reply')):(params?._forward_uid?wdT('forward'):wdT('new_message'));
  const panel=dock=document.createElement('section');
- panel.className='wd-compose';panel.id='wd-dock';if(previous)previous.removeAttribute('id');panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Новое письмо');
- panel.innerHTML='<header><strong>Новое письмо</strong><button title="Свернуть">−</button><button title="Развернуть">⤢</button><button title="Закрыть">×</button></header><iframe title="Редактор письма"></iframe>';
+ panel.className='wd-compose';panel.id='wd-dock';if(previous)previous.removeAttribute('id');panel.setAttribute('role','dialog');panel.setAttribute('aria-label',wdT('new_message'));
+ panel.innerHTML='<header><strong></strong><button title="'+wdT('minimize')+'">−</button><button title="'+wdT('maximize')+'">⤢</button><button title="'+wdT('close')+'">×</button></header><iframe title="'+wdT('editor')+'"></iframe>';
  panel.setAttribute('aria-label',title);
  panel.querySelector('strong').textContent=title;
  const frame=panel.querySelector('iframe'),[mini,max,exit]=panel.querySelectorAll('button');
  function remove(){panel.remove();if(dock===panel){dock=previous;while(dock&&!dock.isConnected)dock=dock.wdPrevious;if(dock){dock.id='wd-dock';dock.style.visibility='visible'}}}
- function fold(){const m=panel.classList.toggle('mini');mini.title=m?'Восстановить':'Свернуть';frame.inert=m}
+ function fold(){const m=panel.classList.toggle('mini');mini.title=m?wdT('restore'):wdT('minimize');frame.inert=m}
  mini.onclick=fold;panel.querySelector('strong').onclick=fold;
- max.onclick=()=>{if(panel.classList.contains('mini'))fold();max.title=panel.classList.toggle('large')?'Уменьшить':'Развернуть'};
+ max.onclick=()=>{if(panel.classList.contains('mini'))fold();max.title=panel.classList.toggle('large')?wdT('shrink'):wdT('maximize')};
  exit.onclick=()=>{
  let dirty=true;
  try{const c=frame.contentWindow.rcmail;if(c&&c.gui_objects.messageform)dirty=!c.compose_skip_unsavedcheck&&c.cmp_hash!==c.compose_field_hash()}catch{}
- if(!dirty||confirm('Закрыть письмо? Несохранённые изменения пропадут. Чтобы сохранить их, нажмите «Отмена», затем «Сохранить» в редакторе.'))remove();
+ if(!dirty||confirm(wdT('close_unsaved')))remove();
  };
  frame.onload=()=>{
  const win=frame.contentWindow;
@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded',function(){
  paint(img,logo);
  document.querySelectorAll('[name=_wd_color]').forEach(x=>x.onchange=()=>root.style.setProperty('--blue',x.value));
  let seq=0;
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{seq++;field.value=b.dataset.mode;file.value='';paint(img,field.value);msg.textContent='Нажмите «Сохранить», чтобы применить изменения.'});
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{seq++;field.value=b.dataset.mode;file.value='';paint(img,field.value);msg.textContent=wdT('logo_save')});
  file.onchange=async()=>{
  const f=file.files[0];if(!f)return;
  const n=++seq;
@@ -108,8 +108,8 @@ document.addEventListener('DOMContentLoaded',function(){
  const canvas=document.createElement('canvas'),k=Math.min(1,240/Math.max(bitmap.width,bitmap.height));
  canvas.width=Math.max(1,Math.round(bitmap.width*k));canvas.height=Math.max(1,Math.round(bitmap.height*k));
  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
- field.value=canvas.toDataURL('image/png');paint(img,field.value);msg.textContent='Логотип готов. Нажмите «Сохранить».';
- }catch{file.value='';msg.textContent='Выберите корректный PNG или JPG до 2 МБ.'}
+ field.value=canvas.toDataURL('image/png');paint(img,field.value);msg.textContent=wdT('logo_ready');
+ }catch{file.value='';msg.textContent=wdT('logo_invalid')}
  };
 });
 
@@ -117,7 +117,7 @@ document.addEventListener('DOMContentLoaded',function(){
  const logo=document.querySelector('#layout-menu #logo');
  if(!logo || logo.closest('a'))return;
  const a=document.createElement('a');
- a.href=wdLogoURL();a.rel='noopener noreferrer';a.target='_blank';a.title='Открыть '+a.hostname;a.setAttribute('aria-label',a.title);a.classList.add('wd-site-link');
+ a.href=wdLogoURL();a.rel='noopener noreferrer';a.target='_blank';a.title=wdT('open_site',{host:a.hostname});a.setAttribute('aria-label',a.title);a.classList.add('wd-site-link');
  logo.before(a);a.append(logo);
 });
 
@@ -133,9 +133,9 @@ function wdLogoURL(){
  const $=s=>document.querySelector(s),side=$('#layout-sidebar'),menu=$('#messagelist-header .task-menu-button'),folders=$('#messagelist-header .folders'),write=$('#wd-write');
  if(!side||!menu||!folders||!write)return;
  const close=side.querySelector('.back-list-button'),mask=document.createElement('button'),foot=document.createElement('div');
- mask.type='button';mask.className='wd-mask';mask.setAttribute('aria-label','Закрыть меню');
+ mask.type='button';mask.className='wd-mask';mask.setAttribute('aria-label',wdT('close_menu'));
  foot.className='wd-links';
- for(const [key,label] of [['contacts','Контакты'],['settings','Настройки'],['mailu','Mailu'],['logout','Выход']]){
+ for(const [key,label] of [['contacts',wdT('contacts')],['settings',wdT('settings')],['mailu','Mailu'],['logout',wdT('logout')]]){
  const target=$('#taskmenu a.'+key);if(!target)continue;
  const b=document.createElement('button');b.type='button';b.textContent=label;b.className='wd-'+key;
  b.onclick=()=>{close.click();target.click()};foot.append(b);
@@ -255,9 +255,9 @@ function wdLogoURL(){
  let select=document.querySelector('#s_scope');
  if(!select){
    select=document.createElement('select');
-   select.setAttribute('aria-label','Область поиска');
+   select.setAttribute('aria-label',wdT('search_scope'));
    select.style.cssText='max-width:22vw;min-width:0;font:inherit;color:inherit;background:inherit;border:1px solid #94a3b8;border-radius:8px;height:34px';
-   for(const [key,name] of [['all','Все папки'],['base','Текущая папка'],['sub','Эта и вложенные папки']])select.add(new Option(name,key));
+   for(const [key,name] of [['all',wdT('all_folders')],['base',wdT('current_folder')],['sub',wdT('folder_and_sub')]])select.add(new Option(name,key));
    field.closest('header').querySelector('#mode').before(select);
  }
  let choice=rc.env.search_request?rc.env.search_scope||'base':'all';

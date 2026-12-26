@@ -73,7 +73,8 @@ body.wd-wide #messagelist td.subject{min-height:46px}
 #logo{max-height:72px}
 #layout #layout-menu .special-buttons a:not(.logout){color:#415473}
 #layout #taskmenu a.compose .inner{font-size:0}
-#layout #taskmenu a.compose .inner:after{content:"Написать";font-size:11px}
+#layout #taskmenu a.compose .inner:after{content:"Compose";font-size:11px}
+html[lang^="ru"] #layout #taskmenu a.compose .inner:after{content:"Написать"}
 #layout :is(#layout-list,#layout-content,#layout-sidebar)>.header{background:#f6f9fe!important;border-color:#e1e7f0;color:#25344e}
 :is(.task-settings,.task-addressbook) #layout-sidebar .listing{padding:8px}
 :is(.task-settings,.task-addressbook) #layout :is(#layout-sidebar,#layout-list) .listing li{border-color:transparent;border-radius:12px;margin:2px 0}
@@ -92,7 +93,8 @@ body.wd-wide #messagelist td.subject{min-height:46px}
 html.wd-personal #layout #taskmenu a.compose,html.wd-personal #layout .btn-primary,html.wd-personal #layout .btn-success,html.wd-personal #layout .custom-control-input:checked~.custom-control-label:before{background:var(--blue)!important;border-color:var(--blue)!important}
 html.wd-personal #layout #wd-width,html.wd-personal #layout .listing li.selected>a,html.wd-personal #layout #mailboxlist li.selected>a,html.wd-personal .wd-compose header{color:var(--blue)!important;background:var(--active)!important}
 
-.skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Версия 1.0";display:block;color:#526079;font-size:12px}
+.skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Version 1.0";display:block;color:#526079;font-size:12px}
+html[lang^="ru"] .skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Версия 1.0"}
 .skinselection:has(img[alt="webdoka_modern"]) .skinauthor+br{display:none}
 #layout-menu .popover-header a.wd-site-link{display:inline-flex!important;align-items:center;justify-content:center;max-width:100%;height:100%;padding:0}
 #layout-menu .popover-header a.wd-site-link #logo{width:52px;height:52px;max-width:100%;object-fit:contain}

@@ -1,11 +1,18 @@
 <?php
 trait WebdokaLabels {
     private function labels() {
-        return rcmail::get_instance()->config->get('wd_labels_v2', [
+        $saved=rcmail::get_instance()->config->get('wd_labels_v2');
+        if (is_array($saved)) return $saved;
+        $ru=str_starts_with((string)($_SESSION['language'] ?? ''), 'ru');
+        return $ru ? [
             'WD_RED'=>['Важно','#cd3346',false], 'WD_ORANGE'=>['Требует ответа','#c95111',false],
             'WD_AMBER'=>['Ожидаю ответа','#c09208',false], 'WD_GREEN'=>['Выполнено','#168155',false],
             'WD_BLUE'=>['Клиенты','#155bd4',false], 'WD_PURPLE'=>['Финансы','#8144cd',false],
-        ]);
+        ] : [
+            'WD_RED'=>['Important','#cd3346',false], 'WD_ORANGE'=>['Needs reply','#c95111',false],
+            'WD_AMBER'=>['Waiting for reply','#c09208',false], 'WD_GREEN'=>['Done','#168155',false],
+            'WD_BLUE'=>['Clients','#155bd4',false], 'WD_PURPLE'=>['Finance','#8144cd',false],
+        ];
     }
 
     public function labelAction() {

@@ -4,13 +4,41 @@ Beta skin and plugin for Roundcube 1.6.22.
 
 Install the `webdoka_modern` skin and the `webdoka_modern` plugin together. The plugin enables the Modern interface, colored labels, address search, contact cards, and sender blocking.
 
+The interface follows the language selected in Roundcube. Russian and English are included. Other Roundcube languages keep the standard Roundcube screens and show the Modern labels in English.
+
+## Screenshots
+
+Inbox and message preview:
+
+![Inbox and message preview](docs/screenshots/inbox-en.png)
+
+Compose window:
+
+![Compose window](docs/screenshots/compose-en.png)
+
+Advanced search:
+
+![Advanced search](docs/screenshots/search-en.png)
+
+Labels:
+
+![Labels](docs/screenshots/labels-en.png)
+
+Contacts:
+
+![Contacts](docs/screenshots/contacts-en.png)
+
+Mailbox settings, when Mailu is installed:
+
+![Mailbox settings](docs/screenshots/mailbox-en.png)
+
 ## Requirements
 
 - Roundcube 1.6.22 and the Elastic theme. Contact search replaces handlers only for this build. On another version, Roundcube keeps the stock search.
 - The `managesieve` plugin, if you need sender blocking and labels through filters. The connection expects ManageSieve over TLS.
-- For the Mailbox section, a Mailu admin panel at `/admin/`. Without Mailu, that section stays hidden and the rest of the mail UI still works.
+- For the Mailbox section, a Mailu admin panel at `/admin/`. Without Mailu, that section stays hidden and the rest of the mail UI still works. Mailu pages use the language selected in Mailu.
 
-This is a beta. Standard Roundcube screens follow the language selected in the account. Custom Modern labels are mostly in Russian. A few blocklist and filter-set messages also have English text.
+This is a beta.
 
 ## Installation
 
@@ -31,6 +59,8 @@ $config['plugins'][] = 'webdoka_modern';
 Enable `managesieve` before `webdoka_modern` if you use blocking and labels.
 
 After login, open Settings and the appearance section to change the color and logo. The Webdoka logo is already in the skin.
+
+To switch the interface language, open Settings, User Interface, and choose Russian or English.
 
 ## License
 

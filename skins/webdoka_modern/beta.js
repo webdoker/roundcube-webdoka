@@ -32,7 +32,7 @@ window.addEventListener('load',()=>{
  rc.addEventListener('plugin.wdResult',res=>{
    const done=pending.get(res.seq);pending.delete(res.seq);
    if(!done)return;
-   if(!res.ok){rc.display_message('Изменения не сохранены. Проверьте имя ярлыка и обновите страницу.','error');return}
+   if(!res.ok){rc.display_message(wdT('labels_save_failed'),'error');return}
    if(res.tags){
      tags=rc.env.wd_labels=res.tags;
      rc.triggerEvent('wd-label-change',{tags})
@@ -42,22 +42,22 @@ window.addEventListener('load',()=>{
  function modal(title){
    document.querySelector('dialog.wt[open]')?.close();
    const d=el('dialog','wt'),h=el('header','',title);
-   h.append(button('×',()=>d.close(),'','Закрыть'));d.append(h);
+   h.append(button('×',()=>d.close(),'',wdT('close')));d.append(h);
    d.setAttribute('aria-label',title);
    d.onclose=()=>d.remove();
    d.onclick=e=>{if(e.target===d&&!(e.clientX>=d.offsetLeft&&e.clientX<=d.offsetLeft+d.offsetWidth&&e.clientY>=d.offsetTop&&e.clientY<=d.offsetTop+d.offsetHeight))d.close()};
    document.body.append(d);d.showModal();return d
  }
  function edit(id){
-   const t=tags[id]||['','#155bd4',false],d=modal(id?'Изменить ярлык':'Новый ярлык');
-   const name=el('input'),color=el('input'),hidden=el('input'),label=el('label','','Скрыть в списке');
-   name.value=t[0];name.maxLength=40;name.placeholder='Название';name.setAttribute('aria-label','Название ярлыка');
-   color.type='color';color.value=t[1];color.setAttribute('aria-label','Цвет ярлыка');
+   const t=tags[id]||['','#155bd4',false],d=modal(id?wdT('edit_label'):wdT('new_label'));
+   const name=el('input'),color=el('input'),hidden=el('input'),label=el('label','',wdT('hide_in_list'));
+   name.value=t[0];name.maxLength=40;name.placeholder=wdT('name');name.setAttribute('aria-label',wdT('label_name'));
+   color.type='color';color.value=t[1];color.setAttribute('aria-label',wdT('label_color'));
    hidden.type='checkbox';hidden.checked=t[2];label.prepend(hidden);
-   const save=button('Сохранить',()=>{
+   const save=button(wdT('save'),()=>{
      const value=name.value.trim();
      if(!value||/[<>]/.test(value)||entries().some(([k,a])=>k!==id&&a[0].toLowerCase()===value.toLowerCase())){
-       name.setCustomValidity('Введите уникальное название без угловых скобок');name.reportValidity();return
+       name.setCustomValidity(wdT('unique_name'));name.reportValidity();return
      }
      request({op:id?'edit':'create',id,name:value,color:color.value,hidden:hidden.checked},()=>{d.close();render()})
    },'wt-primary');
@@ -68,16 +68,16 @@ window.addEventListener('load',()=>{
    name.focus()
  }
  function deleteLabelButton(id,d){
-   return button('Удалить ярлык',()=>{
+   return button(wdT('delete_label'),()=>{
      if(!d.open||!tags[id])return;
-     if(confirm('Удалить ярлык «'+tags[id][0]+'»? Письма останутся. Если он используется в фильтрах, обновите их вручную.'))
+     if(confirm(wdT('delete_label_confirm',{name:tags[id][0]})))
        request({op:'delete',id},()=>{d.close();render()})
    },'wt-danger')
  }
  function options(id){
    const d=modal(tags[id][0]),t=tags[id];
-   for(const action of ['Изменить цвет','Переименовать'])d.append(button(action,()=>edit(id)));
-   d.append(button(t[2]?'Показать в списке':'Скрыть в списке',()=>request({op:'edit',id,name:t[0],color:t[1],hidden:!t[2]},()=>{d.close();render()})),
+   for(const action of [wdT('change_color'),wdT('rename')])d.append(button(action,()=>edit(id)));
+   d.append(button(t[2]?wdT('show_in_list'):wdT('hide_in_list'),()=>request({op:'edit',id,name:t[0],color:t[1],hidden:!t[2]},()=>{d.close();render()})),
      deleteLabelButton(id,d))
  }
  let manager,tree;
@@ -87,14 +87,14 @@ window.addEventListener('load',()=>{
      if(!settings&&t[2])continue;
      const row=el('div','wt-row'),b=button(t[0],()=>settings?edit(id):filter(id),'wt-name');
      b.prepend(dot(t));row.append(b);
-     if(settings&&t[2])row.append(el('small','','Скрыт'));
+     if(settings&&t[2])row.append(el('small','',wdT('hidden')));
      if(!settings){
        const n=el('small','',counts[id]||'');n.dataset.count=id;row.append(n);
        if(rc.env.search_filter==='KEYWORD '+id)row.classList.add('wt-current')
      }
-     row.append(button('⋯',()=>options(id),'wt-more','Меню ярлыка '+t[0]));target.append(row)
+     row.append(button('⋯',()=>options(id),'wt-more',wdT('label_menu',{name:t[0]})));target.append(row)
    }
-   if(!target.children.length)target.append(el('small','','Нет ярлыков'))
+   if(!target.children.length)target.append(el('small','',wdT('no_labels')))
  }
  function render(){
    if(tree)drawTags(tree,false);
@@ -113,18 +113,18 @@ window.addEventListener('load',()=>{
    if(!res.ok){
       afterBlock = null;
       const status = document.querySelector('.wb-total');
-      if (status) status.textContent = 'Не удалось обновить список. Проверьте фильтры.';
-rc.display_message('Не удалось обновить чёрный список ('+res.stage+'). Проверьте активные фильтры.','error');return}
+      if (status) status.textContent = wdT('block_list_failed');
+rc.display_message(wdT('block_update_failed',{stage:res.stage}),'error');return}
    afterBlock?.(res);afterBlock=null
  });
  function confirmBlock(anchor,value,done,target){
    const pop=el('div','wt wt-picker wb-confirm'),domain=!value.includes('@');
    pop.popover='auto';
-   pop.append(el('strong','',domain?'Заблокировать домен?':'Заблокировать адрес?'),el('p','',value),
-     el('p','',domain?'Письма со всех адресов этого домена будут попадать в спам.':'Новые письма от этого отправителя будут попадать в спам.'));
+   pop.append(el('strong','',domain?wdT('block_domain_q'):wdT('block_address_q')),el('p','',value),
+     el('p','',domain?wdT('block_domain_help'):wdT('block_address_help')));
    const past=el('input');past.type='checkbox';
-   const label=el('label','','Также переместить прежние письма из «Входящих» (до 200)');label.prepend(past);pop.append(label);
-   pop.append(button(target||anchor.classList.contains('wb-action')?'В спам и заблокировать':'Заблокировать',()=>block('add',value,res=>{pop.hidePopover();done(res);if(res.history)rc.display_message(res.history,'notice')},past.checked,target?.skip),'wt-primary'),button('Отмена',()=>pop.hidePopover()));
+   const label=el('label','',wdT('move_past'));label.prepend(past);pop.append(label);
+   pop.append(button(target||anchor.classList.contains('wb-action')?wdT('spam_and_block'):wdT('block'),()=>block('add',value,res=>{pop.hidePopover();done(res);if(res.history)rc.display_message(res.history,'notice')},past.checked,target?.skip),'wt-primary'),button(wdT('cancel'),()=>pop.hidePopover()));
    document.body.append(pop);pop.showPopover();
    const r=anchor.getBoundingClientRect();
    pop.style.left=Math.max(6,Math.min(innerWidth-pop.offsetWidth-6,r.left))+'px';
@@ -132,24 +132,24 @@ rc.display_message('Не удалось обновить чёрный списо
    pop.ontoggle=()=>{if(!pop.matches(':popover-open'))pop.remove()}
  }
  if(settings){
-   const li=el('li','wb-nav'),a=el('a','','Чёрный список');a.href=blockURL;li.append(a);settings.append(li);
+   const li=el('li','wb-nav'),a=el('a','',wdT('blocklist'));a.href=blockURL;li.append(a);settings.append(li);
    if(params.has('_wdblock')){
      all('.selected',settings).forEach(n=>n.classList.remove('selected'));li.classList.add('selected');
      const mid=$('#layout-list'),panel=$('.scroller',mid);
-     $('.header-title',mid).textContent='Чёрный список';
+     $('.header-title',mid).textContent=wdT('blocklist');
      for(const child of panel.children)child.style.setProperty('display','none','important');
      const box=el('div','wb-box'),q=el('input'),add=el('input'),rows=el('div'),form=el('form');
-     add.placeholder='Адрес или домен';add.required=true;add.maxLength=254;
-     q.placeholder='Поиск в списке';q.type='search';
+     add.placeholder=wdT('address_or_domain');add.required=true;add.maxLength=254;
+     q.placeholder=wdT('search_list');q.type='search';
      for(const x of [add,q]){x.setAttribute('aria-label',x.placeholder);x.autocapitalize='none'}
-     const save=el('button','','Добавить');form.append(add,save);
+     const save=el('button','',wdT('add'));form.append(add,save);
      const state = el('strong'), controls = el('div'), info = el('p');
       state.setAttribute('role', 'status');
       controls.style.cssText = 'display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap';
       info.style.margin = '8px 0 14px';
       box.append(controls, info, form, q);
       panel.append(box);
-     const result=el('section','wb-results'),total=el('div','wb-total','Загрузка…');
+     const result=el('section','wb-results'),total=el('div','wb-total',wdT('loading'));
      total.setAttribute('role','status');result.append(total,rows);
      const wrapper=$('#layout-content .iframe-wrapper');
      function placeResults(){
@@ -163,11 +163,10 @@ rc.display_message('Не удалось обновить чёрный списо
      placeResults();
      let items={};
      let category = 0;
-      const russian = document.documentElement.lang.startsWith('ru');
-      const names = russian ? ['Все', 'Адреса', 'Домены'] : ['All', 'Addresses', 'Domains'];
+      const names = [wdT('block_all'), wdT('block_addresses'), wdT('block_domains')];
       const tabs = el('div', 'wb-tabs');
       tabs.setAttribute('role', 'group');
-      tabs.setAttribute('aria-label', russian ? 'Тип блокировки' : 'Block type');
+      tabs.setAttribute('aria-label', wdT('block_type'));
       const counters = names.map((name, index) => {
         const tab = el('button', '', name + ' ');
         const count = el('span');
@@ -196,10 +195,10 @@ rc.display_message('Не удалось обновить чёрный списо
         const fragment=document.createDocumentFragment();
        for(const [v,date] of matches){
          const row=el('div','wb-row');
-         row.append(el('strong','',v),el('small','',(v.includes('@')?'Адрес':'Домен')+' · '+date.split('-').reverse().join('.')),button('',()=>block('remove',v,refresh),'wb-unlock','Разблокировать '+v));
+         row.append(el('strong','',v),el('small','',(v.includes('@')?wdT('address'):wdT('domain'))+' · '+(document.documentElement.lang.startsWith('ru')?date.split('-').reverse().join('.'):date)),button('',()=>block('remove',v,refresh),'wb-unlock',wdT('unblock',{value:v})));
          fragment.append(row)
        }
-       if(!matches.length)fragment.append(el('p','',term?'Нет совпадений':'Список пуст'));
+       if(!matches.length)fragment.append(el('p','',term?wdT('no_matches'):wdT('list_empty')));
        rows.replaceChildren(fragment)
      }
      function refresh(res) {
@@ -207,29 +206,26 @@ rc.display_message('Не удалось обновить чёрный списо
         draw();
         const count = Object.keys(items).length;
         const active = res.enabledCount;
-        const tr = (ru, en) => document.documentElement.lang.startsWith('ru') ? ru : en;
-        state.textContent = !count ? tr('Нет блокировок', 'No blocks') :
-          !active ? tr('Блокировки выключены', 'Blocking off') :
-          active === count ? tr('Блокировки включены', 'Blocking on') :
-          tr('Включено ', 'Enabled ') + active + ' / ' + count;
+        state.textContent = !count ? wdT('no_blocks') :
+          !active ? wdT('blocking_off') :
+          active === count ? wdT('blocking_on') :
+          wdT('enabled_count',{active:active,count:count});
         state.style.color = !count ? 'inherit' : active === count ? '#08784c' : '#aa4900';
         controls.replaceChildren(state);
-        info.textContent = !res.canEnable ? tr('Проверьте активный набор в разделе «Фильтры».', 'Check the active set in Filters.') :
-          !count ? tr('Добавьте адрес или домен, чтобы отправлять его письма в спам.', 'Add an address or domain to send its mail to spam.') :
-          active ? tr('Письма по включённым правилам попадают в спам.', 'Enabled rules move messages to spam.') :
-          tr('Список сохранён. Новые письма по нему не фильтруются.', 'List saved. These rules are paused.');
+        info.textContent = !res.canEnable ? wdT('check_filters') :
+          !count ? wdT('add_to_spam') :
+          active ? wdT('rules_to_spam') :
+          wdT('rules_paused');
         add.disabled = save.disabled = res.inactive || (count > 0 && !active);
         if (count && res.canEnable) {
           for (const enable of active && active < count ? [true, false] : [!active]) {
-            const toggle = el('button', '', enable ? tr('Включить', 'Enable') : tr('Выключить', 'Disable'));
+            const toggle = el('button', '', enable ? wdT('enable') : wdT('disable'));
             toggle.type = 'button';
             toggle.onclick = () => {
-              const prompt = enable
-                ? tr('Включить все блокировки? Новые письма от отправителей из списка будут попадать в спам.', 'Enable all blocks? New mail from listed senders will go to spam.')
-                : tr('Выключить все блокировки? Список сохранится, но эти правила перестанут отправлять письма в спам.', 'Disable all blocks? The list will be kept, but these rules will stop moving mail to spam.');
+              const prompt = enable ? wdT('enable_all_q') : wdT('disable_all_q');
               const dialog = el('dialog', 'wb-confirm-toggle');
               dialog.style.cssText = 'margin:auto;width:min(360px,92vw);padding:20px;border:1px solid var(--line);border-radius:16px;background:white;color:#20324c;box-shadow:0 12px 48px #10274633';
-              const cancel = el('button', '', tr('Отмена', 'Cancel'));
+              const cancel = el('button', '', wdT('cancel'));
               const confirm = el('button', '', toggle.textContent);
               cancel.style.cssText = confirm.style.cssText = 'padding:9px 16px;border:0;border-radius:12px;background:#edf3ff;color:#1858b2;cursor:pointer;margin-right:8px';
               confirm.style.background = 'var(--blue)';
@@ -240,7 +236,7 @@ rc.display_message('Не удалось обновить чёрный списо
                 block(enable ? 'enable' : 'disable', '', refresh);
               };
               dialog.onclose = () => dialog.remove();
-              const title = el('strong', '', tr('Чёрный список', 'Blocklist'));
+              const title = el('strong', '', wdT('blocklist'));
               dialog.setAttribute('aria-label', title.textContent);
               dialog.append(title, el('p', '', prompt), cancel, confirm);
               document.body.append(dialog);
@@ -251,9 +247,9 @@ rc.display_message('Не удалось обновить чёрный списо
           }
         }
         if (res.op === 'add' || res.op === 'remove')
-          rc.display_message(res.op === 'add' ? tr('Добавлено в чёрный список', 'Added to blocklist') : tr('Блокировка снята', 'Unblocked'), 'confirmation');
+          rc.display_message(res.op === 'add' ? wdT('added_block') : wdT('unblocked'), 'confirmation');
       }
-      form.onsubmit=e=>{e.preventDefault();const v=add.value.trim().toLowerCase();if(!/^(?:[^@ ]+@)?[a-z0-9.-]+[.][a-z]{2,}$/.test(v)){rc.display_message('Введите email или домен без https://','error');return}confirmBlock(save,v,res=>{add.value=q.value='';refresh(res)})};
+      form.onsubmit=e=>{e.preventDefault();const v=add.value.trim().toLowerCase();if(!/^(?:[^@ ]+@)?[a-z0-9.-]+[.][a-z]{2,}$/.test(v)){rc.display_message(wdT('invalid_block'),'error');return}confirmBlock(save,v,res=>{add.value=q.value='';refresh(res)})};
      q.oninput=draw;
      if(!document.documentElement.matches('.layout-large'))window.UI?.show_list();
      block('list','',refresh)
@@ -261,16 +257,16 @@ rc.display_message('Не удалось обновить чёрный списо
  }
 
  if(settings){
-   const li=el('li','wt-nav'),a=el('a','','Ярлыки');a.href=manage;li.append(a);settings.append(li);
+   const li=el('li','wt-nav'),a=el('a','',wdT('labels'));a.href=manage;li.append(a);settings.append(li);
    if(params.has('_wdtags')){
      all('.selected',settings).forEach(n=>n.classList.remove('selected'));li.classList.add('selected');
      const mid=$('#layout-list'),panel=$('.scroller',mid);
-     $('.header-title',mid).textContent='Ярлыки';
+     $('.header-title',mid).textContent=wdT('labels');
      manager=el('div','wt-list');
      for(const child of panel.children)child.style.setProperty('display','none','important');
-     panel.append(button('＋ Создать ярлык',()=>edit(),'wt-add'),manager);
+     panel.append(button(wdT('create_label'),()=>edit(),'wt-add'),manager);
      const help=el('div','wt-help');
-     help.append(el('h3','','Ярлыки'),el('p','','Выберите ярлык для изменения названия и цвета. Скрытые ярлыки остаются на письмах.'),el('p','','В разделе «Фильтры» выберите действие «Добавить ярлык». Разместите правило выше тех, которые заканчивают обработку.'));
+     help.append(el('h3','',wdT('labels')),el('p','',wdT('labels_help1')),el('p','',wdT('labels_help2')));
      const wrapper=$('#layout-content .iframe-wrapper');if(wrapper){$('iframe',wrapper)?.setAttribute('hidden','');wrapper.append(help)}
      render();if(!document.documentElement.matches('.layout-large'))window.UI?.show_list()
    }
@@ -283,7 +279,7 @@ rc.display_message('Не удалось обновить чёрный списо
      for(const e of all('strong,b,span,small,div',block)){
        if(e.childElementCount)continue;
        if(e.textContent.trim()==='Webdoka Light')e.textContent='Webdoka Modern';
-       if(/^(Версия|Version) 1\.0$/.test(e.textContent.trim()))e.textContent='Версия 2.0 β'
+       if(/^(Версия|Version) 1\.0$/.test(e.textContent.trim()))e.textContent=wdT('version')
      }
      link.href=link.href.replace('credits.html','beta-credits.html')
    }
@@ -293,7 +289,7 @@ rc.display_message('Не удалось обновить чёрный списо
    for(const sel of all('select[name^="_action_type"],select[id^="action_type"]')){
      if(!sel.querySelector('option[value="addflag"]')||bound.has(sel))continue;
      bound.add(sel);
-     if(!sel.querySelector('option[value=wdtag]'))sel.add(new Option('Добавить ярлык','wdtag'));
+     if(!sel.querySelector('option[value=wdtag]'))sel.add(new Option(wdT('add_label_action'),'wdtag'));
      sel.addEventListener('change',()=>{
        if(sel.value!=='wdtag')return;
        sel.value='addflag';
@@ -305,7 +301,7 @@ rc.display_message('Не удалось обновить чёрный списо
      const box=area.parentElement;
      if($('.wt-sieve',box))continue;
      const base=$('input[type=checkbox]',box);if(!base)continue;
-     const group=el('div','wt-sieve');group.append(el('strong','','Ярлыки'));
+     const group=el('div','wt-sieve');group.append(el('strong','',wdT('labels')));
      for(const [id,t] of entries()){
        const label=el('label','',t[0]),input=el('input');input.type='checkbox';input.name=base.name;input.value=id;
        for(const old of all('input[type=text]',box))if(old.value.toUpperCase()===id){input.checked=true;old.value=''}
@@ -328,7 +324,7 @@ rc.display_message('Не удалось обновить чёрный списо
      const key=(!row?'from':null)||({от:'from',from:'from',кому:'to',to:'to'})[type];if(!key)continue;
      let addr;try{addr=decodeURIComponent(a.getAttribute('href').slice(7).split('?')[0])}catch{continue}
      if(!/^[^\s<>@]+@[^\s<>@]+$/.test(addr))continue;
-     const find=button('',()=>parent.postMessage({wdFind:key,addr},location.origin),'wt-find','Вся переписка с '+addr);
+     const find=button('',()=>parent.postMessage({wdFind:key,addr},location.origin),'wt-find',wdT('all_mail_with',{addr:addr}));
      a.after(find);
      if(key==='from'&&(row||/^\s*(От|From)\b/i.test(a.closest('.header-summary')?.textContent||'')||/^От\s/i.test(a.closest('.header-summary')?.textContent||''))){
        const make=(v,icon,title)=>button(icon,e=>{
@@ -338,9 +334,9 @@ rc.display_message('Не удалось обновить чёрный списо
          })
        },'wt-find wb-action',title+v);
        const domain=addr.split('@')[1];
-       const addressButton=make(addr,'','Заблокировать адрес ');
+       const addressButton=make(addr,'',wdT('block_address',{value:''}));
        addressButton.dataset.sender=addr;
-       find.after(addressButton,make(domain,'','Заблокировать домен '))
+       find.after(addressButton,make(domain,'',wdT('block_domain',{value:''})))
      }
    }
    return
@@ -374,7 +370,7 @@ rc.display_message('Не удалось обновить чёрный списо
    const uid=String(list.get_single_selection()),box=e.data.box;
    if(!rc.busy&&box!=='Junk'&&((uid===e.data.uid&&box===rc.env.mailbox)||uid===e.data.uid+'-'+box)){
      moveBlocked(uid,e.data.history)
-   }else rc.display_message('Правило сохранено. Текущее письмо не перемещено.','notice')
+   }else rc.display_message(wdT('rule_saved_not_moved'),'notice')
  });
  document.addEventListener('wd-list-block',e=>{
    const {anchor,value,id,box,uid}=e.detail;
@@ -382,7 +378,7 @@ rc.display_message('Не удалось обновить чёрный списо
      if(box==='Junk')return;
      if(!rc.busy && !rc.select_all_mode && String(list.get_single_selection())===id &&
        (id===uid+'-'+box || (id===uid && rc.env.mailbox===box)))moveBlocked(id,res.history);
-     else rc.display_message('Правило сохранено. Текущее письмо не перемещено.','notice')
+     else rc.display_message(wdT('rule_saved_not_moved'),'notice')
    },{skip:box==='INBOX'?uid:''})
  });
  const input=$('#mailsearchform');
@@ -417,14 +413,14 @@ rc.display_message('Не удалось обновить чёрный списо
      if(innerWidth>=1050){refresh.after(folder);folder.classList.add('wt-folder')}
      else{anchor.after(folder);folder.classList.remove('wt-folder')}
    };
-   folder.title='Действия с папкой';$('.inner',folder).textContent='Папка';
+   folder.title=wdT('folder_actions');$('.inner',folder).textContent=wdT('folder');
    reposition();matchMedia('(min-width:1050px)').addEventListener('change',reposition);
    $('#mailboxoptions-menu a.folders')?.closest('li')?.remove()
  }
- const add=el('a','wt-add','＋ Добавить папку');add.href=rc.url('settings/folders',{_wdnew:1});
- const details=el('details','wt-tree'),summary=el('summary','','Ярлыки');
+ const add=el('a','wt-add',wdT('add_folder'));add.href=rc.url('settings/folders',{_wdnew:1});
+ const details=el('details','wt-tree'),summary=el('summary','',wdT('labels'));
  tree=el('div','wt-list');
- summary.append(button('＋',e=>{e.preventDefault();edit()},'','Создать ярлык'));
+ summary.append(button('＋',e=>{e.preventDefault();edit()},'',wdT('create_label_short')));
  details.append(summary,tree);side.append(add,details);
  const key='wdLabels:'+rc.env.username;
  details.open=localStorage.getItem(key)!=='0';
@@ -455,11 +451,11 @@ rc.display_message('Не удалось обновить чёрный списо
  function assign(event){
    if(activeLabels){activeLabels.close();return}
    const selected=list.get_selection().map(String);
-   if(!selected.length||selected.includes('*')||selected.length>1000){rc.display_message('Выберите до 1000 писем','notice');return}
+   if(!selected.length||selected.includes('*')||selected.length>1000){rc.display_message(wdT('select_up_to_1000'),'notice');return}
    const anchor=event.currentTarget;
    const d=el('div','wt wt-picker');
    // Native light-dismiss runs before the trigger click and would reopen the picker.
-   d.popover='manual';d.role='group';d.setAttribute('aria-label','Ярлыки');
+   d.popover='manual';d.role='group';d.setAttribute('aria-label',wdT('labels'));
    const listeners=new AbortController();
    const capture={capture:true,signal:listeners.signal};
    const reader=$('#messagecontframe');
@@ -508,8 +504,8 @@ rc.display_message('Не удалось обновить чёрный списо
      };
      label.append(check,dot(t),document.createTextNode(t[0]));d.append(label)
    }
-   const link=el('a','wt-add','Управление ярлыками');link.href=manage;
-   d.append(button('＋ Создать ярлык',()=>{d.close();edit()}),link);
+   const link=el('a','wt-add',wdT('manage_labels'));link.href=manage;
+   d.append(button(wdT('create_label'),()=>{d.close();edit()}),link);
    document.body.append(d);d.showPopover();position();
    anchor.setAttribute('aria-expanded','true');
    activeLabels=d;
@@ -524,7 +520,7 @@ rc.display_message('Не удалось обновить чёрный списо
  }
  const tools=[];
  function tool(cls){
-   const b=button('',assign,cls,'Ярлыки');b.setAttribute('aria-expanded','false');b.append(el('i','',''),el('span','','Ярлыки'));tools.push(b);return b
+   const b=button('',assign,cls,wdT('labels'));b.setAttribute('aria-expanded','false');b.append(el('i','',''),el('span','',wdT('labels')));tools.push(b);return b
  }
  const more=$('#layout-content .header a.more'),lower=$('.wda-more');
  if(more){
@@ -608,7 +604,7 @@ window.addEventListener('load',()=>{
    const a=target(),disabled=a.classList.contains('disabled')||a.getAttribute('aria-disabled')==='true';
    b.className='button wd-phone-spam'+(disabled?' disabled':'');
    b.setAttribute('aria-disabled',String(disabled));
-   b.title=caption.textContent=a===ham?'Не спам':'Спам';
+   b.title=caption.textContent=a===ham?wdT('not_spam'):wdT('spam');
    b.setAttribute('aria-label',b.title);
    b.classList.toggle('wd-ham',a===ham);
  }
@@ -672,29 +668,29 @@ window.addEventListener('load',()=>{
  const form=document.createElement('form');
  form.id='wd-find';form.autocomplete='off';
  form.innerHTML=`
- <label>Участник переписки<input name="participant" placeholder="От, Кому или Копия" maxlength="254" autocapitalize="off"></label>
- <label>От кого<input name="sender" placeholder="Адрес или имя" maxlength="160" autocapitalize="off"></label>
- <label>Кому<input name="recipient" placeholder="Адрес или имя" maxlength="160" autocapitalize="off"></label>
- <label>Тема<input name="subject" placeholder="Слова в теме" maxlength="200"></label>
- <label>Содержит слова<input name="words" placeholder="В тексте письма" maxlength="200"></label>
- <label>Не содержит<input name="exclude" placeholder="В теме или тексте" maxlength="200"></label>
- <div class="wf-dates"><label>С даты<input type="date" name="start" min="1000-01-01" max="9999-12-30"></label>
- <label>По дату включительно<input type="date" name="end" min="1000-01-01" max="9999-12-30"></label></div>
- <div class="wf-size" role="group" aria-label="Размер письма"><span>Размер письма</span>
- <input name="sizeMin" aria-label="Размер письма · От" placeholder="От" type="number" inputmode="decimal" min="0" step="any">
- <input name="sizeMax" aria-label="Размер письма · До" placeholder="До" type="number" inputmode="decimal" min="0" step="any">
- <select name="sizeUnit" aria-label="Единица размера"><option value="1048576">МБ</option><option value="1024">КБ</option></select></div>
- <label class="wf-check"><input type="checkbox" name="files">С вложениями</label>
- <details id="wd-find-label"><summary>Ярлыки · Все письма</summary><div>Любой из выбранных</div></details>
- <label class="wf-kind">Тип письма</label><label class="wf-scope">Область поиска</label>
- <div class="wf-actions"><button type="reset">Сбросить</button><button type="submit">Найти</button></div>`;
+ <label>${wdT('participant')}<input name="participant" placeholder="${wdT('participant_ph')}" maxlength="254" autocapitalize="off"></label>
+ <label>${wdT('from')}<input name="sender" placeholder="${wdT('address_or_name')}" maxlength="160" autocapitalize="off"></label>
+ <label>${wdT('to')}<input name="recipient" placeholder="${wdT('address_or_name')}" maxlength="160" autocapitalize="off"></label>
+ <label>${wdT('subject')}<input name="subject" placeholder="${wdT('subject_words')}" maxlength="200"></label>
+ <label>${wdT('contains')}<input name="words" placeholder="${wdT('body_words')}" maxlength="200"></label>
+ <label>${wdT('excludes')}<input name="exclude" placeholder="${wdT('subject_or_body')}" maxlength="200"></label>
+ <div class="wf-dates"><label>${wdT('since')}<input type="date" name="start" min="1000-01-01" max="9999-12-30"></label>
+ <label>${wdT('until')}<input type="date" name="end" min="1000-01-01" max="9999-12-30"></label></div>
+ <div class="wf-size" role="group" aria-label="${wdT('message_size')}"><span>${wdT('message_size')}</span>
+ <input name="sizeMin" aria-label="${wdT('message_size')} · ${wdT('size_from')}" placeholder="${wdT('size_from')}" type="number" inputmode="decimal" min="0" step="any">
+ <input name="sizeMax" aria-label="${wdT('message_size')} · ${wdT('size_to')}" placeholder="${wdT('size_to')}" type="number" inputmode="decimal" min="0" step="any">
+ <select name="sizeUnit" aria-label="${wdT('size_unit')}"><option value="1048576">${wdT('mb')}</option><option value="1024">${wdT('kb')}</option></select></div>
+ <label class="wf-check"><input type="checkbox" name="files">${wdT('with_attachments')}</label>
+ <details id="wd-find-label"><summary>${wdT('labels_all')}</summary><div>${wdT('any_selected')}</div></details>
+ <label class="wf-kind">${wdT('message_type')}</label><label class="wf-scope">${wdT('search_scope')}</label>
+ <div class="wf-actions"><button type="reset">${wdT('reset')}</button><button type="submit">${wdT('find')}</button></div>`;
  const field=k=>form.elements.namedItem(k);
  const tag=form.querySelector('#wd-find-label');
  const selectedTags=()=>Array.from(tag.querySelectorAll('input:checked'),el=>el.value)
    .filter(id=>/^WD_[A-Z0-9_]+$/.test(id)&&rc.env.wd_labels?.[id]);
  const tagNames=ids=>ids.map(id=>rc.env.wd_labels[id][0]).join(', ');
  function updateTags(){
-   tag.querySelector('summary').textContent='Ярлыки · '+(tagNames(selectedTags())||'Все письма')
+   tag.querySelector('summary').textContent=wdT('labels_summary',{names:tagNames(selectedTags())||wdT('all_messages')})
  }
  function loadTags(){
    const previous=new Set(selectedTags());
@@ -717,7 +713,7 @@ window.addEventListener('load',()=>{
  for(const child of menu.children)child.style.setProperty('display','none','important');
  menu.append(form);
  const chip=document.createElement('button');chip.className='wf-result';chip.hidden=true;chip.type='button';
- chip.setAttribute('aria-label','Сбросить расширенный поиск');bar.before(chip);
+ chip.setAttribute('aria-label',wdT('reset_advanced'));bar.before(chip);
  const quote=s=>'"'+s.replace(/[\x00-\x1f\x7f]/g,' ').replace(/["\\]/g,'\\$&')+'"';
  function date(value,offset){
    const d=new Date(value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+offset);
@@ -774,41 +770,40 @@ window.addEventListener('load',()=>{
  form.onsubmit=e=>{
    e.preventDefault();if(rc.busy)return;
    const start=field('start').value,end=field('end').value;
-   if(start&&end&&start>end){field('end').setCustomValidity('Укажите дату не раньше начала периода');field('end').reportValidity();return}
+   if(start&&end&&start>end){field('end').setCustomValidity(wdT('date_order'));field('end').reportValidity();return}
    const terms=[],labels=[];
-   for(const [key,op,title] of [['participant','ANY','Участник'],['sender','FROM','От'],['recipient','TO','Кому'],['subject','SUBJECT','Тема'],['words','BODY','Текст'],['exclude','NOT TEXT','Без']]){
+   for(const [key,op,title] of [['participant','ANY',wdT('chip_participant')],['sender','FROM',wdT('chip_from')],['recipient','TO',wdT('chip_to')],['subject','SUBJECT',wdT('chip_subject')],['words','BODY',wdT('chip_body')],['exclude','NOT TEXT',wdT('chip_without')]]){
      const value=field(key).value.trim();
      if(value){terms.push(op==='ANY'?participantFilter(value):op+' '+quote(value));labels.push(title+' · '+value)}
    }
-   if(start){terms.push('SINCE '+date(start,0));labels.push('С '+start)}
-   if(end){terms.push('BEFORE '+date(end,1));labels.push('По '+end)}
+   if(start){terms.push('SINCE '+date(start,0));labels.push(wdT('since_date',{date:start}))}
+   if(end){terms.push('BEFORE '+date(end,1));labels.push(wdT('until_date',{date:end}))}
    const low = field('sizeMin'), high = field('sizeMax'), unit = field('sizeUnit');
     const scale = Number(unit.value);
     const minBytes = Math.ceil(low.valueAsNumber * scale);
     const maxBytes = Math.floor(high.valueAsNumber * scale);
-    const ru = document.documentElement.lang.startsWith('ru');
     for (const input of [low, high]) {
       if (input.value && input.valueAsNumber * scale > 4294967294) {
-        input.setCustomValidity(ru ? 'Укажите размер меньше 4 ГБ' : 'Enter a size below 4 GB');
+        input.setCustomValidity(wdT('size_below_4gb'));
         return input.reportValidity();
       }
     }
     if (minBytes > maxBytes) {
-      high.setCustomValidity(ru ? 'Верхняя граница меньше нижней' : 'Maximum is below minimum');
+      high.setCustomValidity(wdT('size_order'));
       return high.reportValidity();
     }
     if (low.value || high.value) {
       if (low.value) terms.push('LARGER ' + Math.max(0, minBytes - 1));
       if (high.value) terms.push('SMALLER ' + (maxBytes + 1));
-      const range = [low.value && (ru ? 'от ' : 'min ') + low.value,
-                     high.value && (ru ? 'до ' : 'max ') + high.value];
-      labels.push((ru ? 'Размер · ' : 'Size · ') + range.filter(Boolean).join(' ') + ' ' + unit.selectedOptions[0].text);
+      const range = [low.value && wdT('size_min',{value:low.value}),
+                     high.value && wdT('size_max',{value:high.value})];
+      labels.push(wdT('size_chip',{range:range.filter(Boolean).join(' ') + ' ' + unit.selectedOptions[0].text}));
     }
-    if(field('files').checked){terms.push('('+(attachment?.value||'HEADER Content-Type "multipart/mixed"')+')');labels.push('С вложениями')}
+    if(field('files').checked){terms.push('('+(attachment?.value||'HEADER Content-Type "multipart/mixed"')+')');labels.push(wdT('with_attachments'))}
    const ids=selectedTags();
    if(ids.length){
      const expr=ids.map(id=>'KEYWORD '+id).reduce((a,b)=>'OR '+a+' '+b);
-     terms.push('('+expr+')');labels.push((ids.length===1?'Ярлык':'Ярлыки')+' · '+tagNames(ids))
+     terms.push('('+expr+')');labels.push((ids.length===1?wdT('label_one'):wdT('labels'))+' · '+tagNames(ids))
    }
    if(kind.value&&kind.value!=='ALL'){terms.push(kind.value);labels.push(kind.selectedOptions[0].text)}
    if(!terms.length){cancel();return}
@@ -830,7 +825,7 @@ window.addEventListener('load',()=>{
    const filled=Array.from(form.querySelectorAll('input')).some(e=>e.type==='checkbox'?e.checked:!!e.value.trim());
    const on=filled||form.querySelector('#wd-find-kind').value!=='ALL'||form.querySelector('#s_scope').value!=='all'||!chip.hidden;
    toggle.classList.toggle('wf-set',on);
-   toggle.title=on?'Расширенный поиск · заданы условия':'Расширенный поиск';
+   toggle.title=on?wdT('advanced_set'):wdT('advanced');
    toggle.setAttribute('aria-label',toggle.title)
  }
  for(const evt of ['input','change','reset'])form.addEventListener(evt,indicator);
@@ -911,8 +906,8 @@ window.addEventListener('load',()=>{
  link.className='wd-newtab';
  link.href='https://newtab.webdoka.com/';
  link.target='_blank';link.rel='noopener noreferrer';
- link.title='Попробуйте New Tab — рабочее пространство на новой вкладке Chrome';
- link.setAttribute('aria-label',link.title+' (откроется в новой вкладке)');
+ link.title=wdT('newtab');
+ link.setAttribute('aria-label',wdT('opens_new_tab',{title:link.title}));
  link.innerHTML='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><rect x="2" y="2" width="9" height="9" rx="3" fill="#2464ed"/><rect x="2" y="13" width="9" height="9" rx="3" fill="#10ae99"/><rect x="13" y="13" width="9" height="9" rx="3" fill="#8755ea"/><path d="M17.5 3v7M14 6.5h7" fill="none" stroke="#ef8614" stroke-width="2.6" stroke-linecap="round"/></svg>';
  menu.append(link)
 });
@@ -922,8 +917,8 @@ window.addEventListener('load',()=>{
  const rc=window.rcmail,view=document.querySelector('#messagelist-content'),foot=document.querySelector('#layout-list .pagenav.footer');
  if(!rc?.message_list||!view||!foot||window!==top||!rc.env.wd_modern_ui)return;
  const more=document.createElement('button'),count=document.createElement('span'),topBtn=document.createElement('button');
- more.type=topBtn.type='button';more.textContent='Ещё';more.title='Загрузить ещё письма';
- topBtn.textContent='↑';topBtn.title='В начало списка';topBtn.setAttribute('aria-label',topBtn.title);
+ more.type=topBtn.type='button';more.textContent=wdT('more');more.title=wdT('load_more');
+ topBtn.textContent='↑';topBtn.title=wdT('list_start');topBtn.setAttribute('aria-label',topBtn.title);
  count.setAttribute('aria-live','polite');
  const nav=document.createElement('div');nav.className='wd-stream';nav.append(topBtn,count,more);foot.append(nav);
  let page=1,pending=0,timeout,retry,failed=false;
@@ -933,9 +928,9 @@ window.addEventListener('load',()=>{
    const enabled=!env.threading&&Number(env.current_page||1)===page;
    foot.classList.toggle('wd-streaming',enabled);
    if(!enabled)return;
-   count.textContent='Загружено '+n+' из '+(env.messagecount??n);
+   count.textContent=wdT('loaded_of',{n:n,total:env.messagecount??n});
    more.disabled=!!pending;more.hidden=page>=Number(env.pagecount||1);
-   more.textContent=pending?'Загрузка…':failed?'Повторить':'Ещё';
+   more.textContent=pending?wdT('loading'):failed?wdT('retry'):wdT('more');
    topBtn.disabled=view.scrollTop<1
  }
  function append(auto){
@@ -978,7 +973,7 @@ window.addEventListener('load',()=>{
  if(!rc?.env.wd_modern_ui||!link||window!==top||getComputedStyle(logo).display==='none')return;
  link.classList.add('wd-home-refresh');
  link.href='./?_task=mail&_mbox=INBOX';
- link.title='Входящие · Проверить почту';
+ link.title=wdT('inbox_check');
   if (rc.env.wd_account_email) link.title += ' · ' + rc.env.wd_account_email;
   link.setAttribute('aria-label',link.title);
  const refresh=document.querySelector('#messagelist-header .refresh');
@@ -1015,8 +1010,8 @@ window.addEventListener('load',()=>{
   const sort=document.querySelector('#messagelist-header a.options');
  if(sort){
    sort.classList.add('wd-sort');
-   sort.title='Сортировка и группировка писем';sort.setAttribute('aria-label',sort.title);
-   const text=sort.querySelector('.inner');if(text)text.textContent='Сортировка'
+   sort.title=wdT('sort_group');sort.setAttribute('aria-label',sort.title);
+   const text=sort.querySelector('.inner');if(text)text.textContent=wdT('sort')
  }
 });
 
@@ -1066,14 +1061,14 @@ window.addEventListener('load',()=>{
    b.textContent=icon;b.onmousedown=e=>e.preventDefault();b.onclick=fn;tools.append(b);return b
  }
  const body=document.querySelector('#composebody'),container=document.querySelector('#composebodycontainer');
- const format=action('Форматирование','Aa',()=>{
+ const format=action(wdT('formatting'),'Aa',()=>{
    if(!rc.editor.is_html())container.querySelector('.mce-i-html')?.click();
    else container.classList.toggle('wd-hide-format')
  });
  format.className='wd-aa';
- action('Прикрепить файл','',()=>rc.upload_input('uploadform'));
+ action(wdT('attach'),'',()=>rc.upload_input('uploadform'));
  const picker=document.createElement('div');picker.className='wd-emojis';picker.popover='auto';document.body.append(picker);
- const smile=action('Эмодзи','',()=>{
+ const smile=action(wdT('emoji'),'',()=>{
    if(picker.matches(':popover-open'))return picker.hidePopover();
    picker.showPopover();const r=smile.getBoundingClientRect();
    picker.style.left=Math.max(5,Math.min(innerWidth-picker.offsetWidth-6,r.left-picker.offsetWidth/2))+'px';
@@ -1090,14 +1085,14 @@ window.addEventListener('load',()=>{
  function mirror(selector,label,icon){
    const orig=document.querySelector('#toolbar-menu '+selector+', #messagetoolbar '+selector);if(!orig)return;
    const b=action(label,icon,()=>orig.click());
-   const sync=()=>{b.disabled=orig.classList.contains('disabled');b.title=label+(b.disabled?' · недоступно':'')};
+   const sync=()=>{b.disabled=orig.classList.contains('disabled');b.title=label+(b.disabled?' · '+wdT('unavailable'):'')};
    new MutationObserver(sync).observe(orig,{attributes:true,attributeFilter:['class']});sync()
  }
- const sigButton=action('Подпись','',()=>window.wdSignature?.open());
+ const sigButton=action(wdT('signature'),'',()=>window.wdSignature?.open());
  window.wdSignature?.bind(sigButton);
- const replies=action('Готовые ответы','',null);
+ const replies=action(wdT('canned'),'',null);
  replies.dataset.popup='responses-menu';replies.dataset.popupPos='top';UI.popup_init(replies);
- mirror('.spellcheck','Орфография','');
+ mirror('.spellcheck',wdT('spelling'),'');
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -1105,12 +1100,12 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(!from||!rc?.env.wd_modern_ui)return;
  let button,id;
  const dialog=document.createElement('dialog');dialog.className='wd-signature';
- dialog.innerHTML='<strong>Подпись отправителя</strong><p></p><textarea maxlength="4000" rows="5" aria-label="Текст подписи" placeholder="Текст подписи"></textarea><small>Подпись сохранится только для этого профиля. Изменить её можно в настройках профиля.</small><div><button type="button">Отмена</button><button type="button">Сохранить и вставить</button></div>';
+ dialog.innerHTML='<strong>'+wdT('signature_sender')+'</strong><p></p><textarea maxlength="4000" rows="5" aria-label="'+wdT('signature_text')+'" placeholder="'+wdT('signature_text')+'"></textarea><small>'+wdT('signature_help')+'</small><div><button type="button">'+wdT('cancel')+'</button><button type="button">'+wdT('save_insert')+'</button></div>';
  document.body.append(dialog);
  const area=dialog.querySelector('textarea'),[cancel,save]=dialog.querySelectorAll('button');
  cancel.onclick=()=>dialog.close();
  function sync(){
-   const label=(rc.env.signatures?.[from.value]?'Вставить подпись':'Создать подпись')+' · '+from.selectedOptions[0].textContent;
+   const label=(rc.env.signatures?.[from.value]?wdT('insert_signature'):wdT('create_signature'))+' · '+from.selectedOptions[0].textContent;
    if(button){button.title=label;button.setAttribute('aria-label',label)}
    document.querySelectorAll('a.signature').forEach(a=>{
      a.classList.toggle('wd-empty-sig',!rc.env.signatures?.[from.value]);a.title=label
@@ -1129,7 +1124,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    rc.http_post('plugin.wdSignature',{_iid:id,_signature:area.value.trim()},rc.set_busy(true,'saving'))
  };
  rc.addEventListener('plugin.wdSignature',res=>{
-   if(!res.ok){rc.display_message('Не удалось создать подпись. Проверьте профиль в настройках.','error');return}
+   if(!res.ok){rc.display_message(wdT('signature_failed'),'error');return}
    if(!rc.env.signatures||Array.isArray(rc.env.signatures))rc.env.signatures={...rc.env.signatures};
    rc.env.signatures[res.id]={text:res.text,html:res.html};
    if(dialog.open&&String(res.id)===from.value){dialog.close();rc.change_identity(from,true)}
@@ -1154,7 +1149,7 @@ window.addEventListener('load',()=>{
      file.type='button';file.textContent=file.title=(name||li).textContent.trim();file.disabled=!name;
      file.onclick=()=>name?.click();chip.append(file);
      if(del){
-       const x=document.createElement('button');x.type='button';x.title='Удалить '+file.title;x.setAttribute('aria-label',x.title);
+       const x=document.createElement('button');x.type='button';x.title=wdT('delete_file',{name:file.title});x.setAttribute('aria-label',x.title);
        x.textContent='×';x.onclick=()=>del.click();chip.append(x)
      }
      strip.append(chip)
@@ -1210,7 +1205,7 @@ window.addEventListener('load',()=>{
      }
    }
  };
- grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-label','Ширина панели папок');grip.setAttribute('aria-orientation','vertical');
+ grip.tabIndex=0;grip.setAttribute('role','separator');grip.setAttribute('aria-label',wdT('folder_width'));grip.setAttribute('aria-orientation','vertical');
  grip.setAttribute('aria-valuemin','76');
  grip.addEventListener('keydown',e=>{
    if(!desk.matches||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
@@ -1228,17 +1223,17 @@ window.addEventListener('load',()=>{
  const rc=window.rcmail;
  if(!rc?.message_list)return;
  for(const a of document.querySelectorAll('#toolbar-menu a.options.hidden-large')){
-   const text=a.querySelector('.inner');if(text)text.textContent='Сортировка'
+   const text=a.querySelector('.inner');if(text)text.textContent=wdT('sort')
  }
  for(const old of document.querySelectorAll('#messagelist-header a.threads,#toolbar-menu a.threads')){
  if(!old||!rc?.message_list)return;
  const link=document.createElement('a');
  link.className=old.className.replace(/\bdisabled\b/g,'')+' wd-thread-toggle';link.href='#';link.role='button';
- link.innerHTML='<span class="inner">Цепочки</span>';old.replaceWith(link);
+ link.innerHTML='<span class="inner">'+wdT('threads')+'</span>';old.replaceWith(link);
  function sync(){
    const on=!!rc.env.threading;
    link.setAttribute('aria-pressed',String(on));
-   link.title=on?'Отключить группировку писем':'Сгруппировать письма в цепочки';
+   link.title=on?wdT('threads_off'):wdT('threads_on');
  }
  link.onclick=e=>{
    e.preventDefault();e.stopPropagation();
@@ -1301,15 +1296,15 @@ window.addEventListener('load',()=>{
        link.className='wd-open-contact';
        link.href=new URL(rc.url('addressbook/show',{_source:'0',_cid:c.id,_framed:0}),document.baseURI).href;
        link.target='_blank';link.rel='noopener';
-       link.textContent='Открыть карточку ↗';
-       link.title='Открыть карточку в новой вкладке';
-       link.setAttribute('aria-label','Открыть карточку '+(c.name||current)+' в новой вкладке');
+       link.textContent=wdT('open_card');
+       link.title=wdT('open_card_tab');
+       link.setAttribute('aria-label',wdT('open_card_named',{name:c.name||current}));
        link.addEventListener('click',event=>event.stopPropagation());
        box.append(link)
      }
    }
    const compose=menu.querySelector('a.compose');
-   if(compose)(compose.querySelector('.inner')||compose).textContent='Написать письмо';
+   if(compose)(compose.querySelector('.inner')||compose).textContent=wdT('compose_mail');
    const row=add.closest('li');row.before(box);row.classList.add('wd-hide-add');
    window.jQuery?.(menu).data('button')?.popover?.('update')
  })
@@ -1320,8 +1315,8 @@ window.addEventListener('load',()=>{
  const always=box?.querySelector('a[href="#loadremotealways"]');
  if(!always||!window.rcmail?.env.wd_modern_ui||!always.getAttribute('onclick')?.includes("load-remote', 2"))return;
  always.title=always.textContent.trim();
- always.setAttribute('aria-label','Разрешать всегда · '+always.title);
- always.textContent='Разрешать всегда';
+ always.setAttribute('aria-label',wdT('always_allow_aria',{title:always.title}));
+ always.textContent=wdT('always_allow');
  box.classList.add('wd-remote-choice')
 });
 
@@ -1331,16 +1326,16 @@ window.addEventListener('load',()=>{
  if(window!==top||rc?.env.task!=='mail'||!rc.message_list||!nav?.querySelector('.buttons'))return;
  const trigger=document.createElement('a'),panel=document.createElement('div');
  trigger.href='#';trigger.className='button wd-phone-answer';trigger.role='button';
- trigger.innerHTML='<span class="inner">Ответить</span>';
- trigger.setAttribute('aria-label','Ответить или переслать');
+ trigger.innerHTML='<span class="inner">'+wdT('reply_action')+'</span>';
+ trigger.setAttribute('aria-label',wdT('reply_or_forward'));
  trigger.setAttribute('aria-expanded','false');
- panel.id='wd-answer-options';panel.role='group';panel.setAttribute('aria-label','Ответить или переслать');
+ panel.id='wd-answer-options';panel.role='group';panel.setAttribute('aria-label',wdT('reply_or_forward'));
  trigger.setAttribute('aria-controls',panel.id);
  panel.hidden=true;document.body.append(panel);nav.querySelector('.buttons').before(trigger);
  const selected=()=>rc.message_list.get_single_selection();
  let uid;
  function close(){panel.hidden=true;trigger.setAttribute('aria-expanded','false')}
- for(const [cmd,label,glyph] of [['reply','Ответить','\uf3e5'],['reply-all','Ответить всем','\uf122'],['forward','Переслать','\uf064']]){
+ for(const [cmd,label,glyph] of [['reply',wdT('reply_action'),'\uf3e5'],['reply-all',wdT('reply_all'),'\uf122'],['forward',wdT('forward_action'),'\uf064']]){
    const item=document.createElement('button'),icon=document.createElement('i');
    icon.setAttribute('aria-hidden','true');icon.textContent=glyph;
    item.type='button';item.dataset.action=cmd;item.append(icon,label);panel.append(item);
@@ -1370,7 +1365,7 @@ window.addEventListener('load',()=>{
    panel.style.bottom=innerHeight-r.top+6+'px';
  }
  window.addEventListener('resize',position);
- trigger.title='Выбрать действие с письмом';
+ trigger.title=wdT('choose_action');
  function checkSelection(){
    if(!panel.hidden&&(uid!==selected()||!trigger.getClientRects().length))close()
  }
@@ -1394,11 +1389,11 @@ window.addEventListener('load',()=>{
    const link=row.querySelector('span.subject a,td.subject a');
    const box=rc.get_message_mailbox(String(uid))||rc.env.mailbox;
    if(!link||!box){old?.remove();return}
-   const names={INBOX:'Входящие',Trash:'Корзина',Junk:'Спам',Sent:'Отправленные',Drafts:'Черновики',Archive:'Архив'};
+   const names={INBOX:wdT('inbox'),Trash:wdT('trash'),Junk:wdT('junk'),Sent:wdT('sent'),Drafts:wdT('drafts'),Archive:wdT('archive')};
    const path=box.split(rc.env.delimiter||'/').map(k=>Object.hasOwn(names,k)?names[k]:k).join(' › ');
    const badge=old||document.createElement('span');
    badge.className='wd-result-folder';
-   badge.textContent=path;badge.title='Папка: '+box;
+   badge.textContent=path;badge.title=wdT('folder_title',{box:box});
    if(!old)link.before(badge)
  }
  let frame;
@@ -1422,7 +1417,7 @@ window.addEventListener('load', () => {
   const bulk = document.createElement('div');
   bulk.className = 'wd-actions wd-bulk';
   bulk.setAttribute('role','group');
-  bulk.setAttribute('aria-label','Действия с выбранными письмами');
+  bulk.setAttribute('aria-label',wdT('selected_actions'));
   search.after(bulk);
   function button(box, title, glyph) {
     const b = document.createElement('button');
@@ -1455,11 +1450,11 @@ window.addEventListener('load', () => {
   }
   const controls = [];
   for (const [key,title,icon] of [
-    ['delete','Удалить',0xf2ed],['archive','Архив',0xf187],['junk','Спам',0xf7e4],
-    ['notjunk','Не спам',0xf2ea], 
-    ['block-address','Заблокировать адрес',0xf05e],['block-domain','Заблокировать домен',0xf0ac],
-    ['markmessage','Пометить',0xf02b],
-    ['labels','Ярлыки',0xf02c],['more','Ещё',0xf141]
+    ['delete',wdT('delete'),0xf2ed],['archive',wdT('archive'),0xf187],['junk',wdT('spam'),0xf7e4],
+    ['notjunk',wdT('not_spam'),0xf2ea], 
+    ['block-address',wdT('block_address_short'),0xf05e],['block-domain',wdT('block_domain_short'),0xf0ac],
+    ['markmessage',wdT('mark'),0xf02b],
+    ['labels',wdT('labels'),0xf02c],['more',wdT('more'),0xf141]
   ]) {
     const source = document.querySelector('#layout-content .header a.'+key) ||
       document.querySelector('#toolbar-menu a.'+key);
@@ -1556,7 +1551,6 @@ window.addEventListener('load', () => {
   const sets = document.getElementById('filtersetslist');
   const action = document.querySelector('#filtersetmenu-menu a.status');
   if (sets && action) {
-    const ru = document.documentElement.lang.startsWith('ru');
     const label = action.querySelector('.inner') || action;
     const original = label.textContent;
     const updateStatus = () => {
@@ -1565,8 +1559,8 @@ window.addEventListener('load', () => {
       const state = !row ? '' : row.classList.contains('disabled') ? 'off' : 'on';
       action.dataset.wdSet = state;
       const text = !state ? original : state === 'on'
-        ? (ru ? 'Набор включён · Выключить' : 'Set enabled · Disable')
-        : (ru ? 'Набор выключен · Включить' : 'Set disabled · Enable');
+        ? wdT('set_enabled')
+        : wdT('set_disabled');
       label.textContent = text;
       action.title = text;
       action.setAttribute('aria-label', text);
@@ -1581,10 +1575,7 @@ window.addEventListener('load', () => {
     const id = rc.filtersets_list?.get_single_selection();
     const row = document.getElementById('rcmrow' + id);
     if (row?.classList.contains('disabled')) return;
-    const message = document.documentElement.lang.startsWith('ru')
-      ? 'Отключить весь набор фильтров? Все его правила, включая блокировки отправителей, перестанут действовать.'
-      : 'Disable the entire filter set? All its rules, including sender blocks, will stop working.';
-    if (!window.confirm(message)) return false;
+    if (!window.confirm(wdT('disable_set_q'))) return false;
   });
 });
 

@@ -8,8 +8,8 @@ window.addEventListener('load',()=>{
      const root=tree.querySelector('li.addressbook>a[rel="0"]');
      if(root&&data?.book!=null){
        const label=Array.from(root.childNodes).find(n=>n.nodeType===3&&n.textContent.trim());
-       if(label&&label.textContent.trim()!=='Все контакты')label.textContent='Все контакты';
-       root.dataset.wdCount=data.book;root.title='Все контакты · '+data.book
+       if(label&&label.textContent.trim()!==wdT('all_contacts'))label.textContent=wdT('all_contacts');
+       root.dataset.wdCount=data.book;root.title=wdT('all_contacts_count',{count:data.book})
      }
      for(const a of tree.querySelectorAll('li.contactgroup>a[rel^="0:"]')){
        const n=data?.[a.getAttribute('rel').slice(2)];
@@ -60,23 +60,23 @@ window.addEventListener('load',()=>{
      r.append(el('strong','',label||f.name),el('span','',f.value));items.append(r);return
    }
    fields.push(f);
-   const name=input('Название поля',label);
+   const name=input(wdT('field_name'),label);
    r.append(el('strong','',f.name),name);
    name.oninput=()=>{f.label=name.value;f.changed=true;sync()};
    if(f.native)r.append(el('span','',f.value));
    else{
-     const val=input('Значение',f.value);r.append(val);
+     const val=input(wdT('value'),f.value);r.append(val);
      val.oninput=()=>{f.value=val.value;f.changed=true;sync()};
-     const del=el('button','','×');del.title='Удалить поле';del.type='button';
+     const del=el('button','','×');del.title=wdT('delete_field');del.type='button';
      del.onclick=()=>{f.value='';f.changed=true;r.remove();sync()};r.append(del)
    }
    items.append(r);return r
  }
- section.append(el('h3','','Дополнительные поля'),items);
+ section.append(el('h3','',wdT('extra_fields')),items);
  card.fields.forEach(row);
  if(form){
-   const add=el('select');add.setAttribute('aria-label','Добавить дополнительное поле');
-   add.add(new Option('＋ Добавить поле',''));
+   const add=el('select');add.setAttribute('aria-label',wdT('add_extra'));
+   add.add(new Option(wdT('add_field'),''));
    for(const [key,title] of Object.entries(card.types))if(!['X-WD-ORIGINAL-EMAIL','X-AIM','X-ICQ'].includes(key))add.add(new Option(title,key));
    add.onchange=()=>{if(!add.value)return;const r=row({id:null,type:add.value,name:card.types[add.value],label:'',value:''});add.value='';r.querySelector('input').focus()};
    section.append(add,hidden);
@@ -90,15 +90,15 @@ window.addEventListener('load',()=>{
 window.addEventListener('load',()=>{
  const rc=window.rcmail,menu=document.querySelector('#listselect-menu ul'),list=rc?.contact_list;
  if(!menu||!list||!rc.env.wd_modern_ui)return;
- for(const [cls,text] of [['invert','Поменять выделение в списке'],['none','Снять выделение'],['selection','Показать флажки']]){
+ for(const [cls,text] of [['invert',wdT('invert_sel')],['none',wdT('clear_sel')],['selection',wdT('show_checks')]]){
    const a=menu.querySelector('a.'+cls);
    if(a){(a.querySelector('.inner')||a).textContent=text;a.title=text}
  }
  const pageLink=menu.querySelector('a.page');
- if(pageLink)(pageLink.querySelector('.inner')||pageLink).textContent='Все загруженные';
+ if(pageLink)(pageLink.querySelector('.inner')||pageLink).textContent=wdT('all_loaded');
  const item=document.createElement('li'),link=document.createElement('a');
  link.href='#';link.className='select page active wd-select-all';link.setAttribute('role','menuitem');
- link.textContent='Выбрать все';item.append(link);menu.prepend(item);
+ link.textContent=wdT('select_all');item.append(link);menu.prepend(item);
  const available=()=>String(rc.env.source)==='0'&&!rc.env.search_request;
  const update=()=>{item.hidden=!available();item.style.display=available()?'':'none'};
  update();
@@ -118,9 +118,9 @@ window.addEventListener('load',()=>{
    const group=pending;pending=null;
    const loaded=rc.env.wd_select_loaded;delete rc.env.wd_select_loaded;
    if(!loaded||!available()||String(rc.env.group||'')!==group)return;
-   if(rc.env.pagecount>1)return rc.display_message('Загружена только часть списка. Выделение отменено.','warning');
+   if(rc.env.pagecount>1)return rc.display_message(wdT('partial_list'),'warning');
    list.select_all('');
-   rc.display_message('Выбрано контактов — '+list.get_selection().length,'confirmation')
+   rc.display_message(wdT('selected_contacts',{count:list.get_selection().length}),'confirmation')
  })
 });
 
@@ -129,11 +129,11 @@ window.addEventListener('load',()=>{
  const bar=quick?.closest('.searchbar'),toggle=bar?.querySelector('a.options');
  if(!rc?.contact_list||!toggle||!menu)return;
  const form=document.createElement('form');form.className='wd-contact-find';form.autocomplete='off';
- for(const [key,title] of Object.entries({name:'Отображаемое имя',firstname:'Имя',surname:'Фамилия',email:'Электронная почта',phone:'Телефон',organization:'Организация',jobtitle:'Должность',notes:'Заметки'})){
+ for(const [key,title] of Object.entries({name:wdT('display_name'),firstname:wdT('firstname'),surname:wdT('surname'),email:wdT('email'),phone:wdT('phone'),organization:wdT('organization'),jobtitle:wdT('jobtitle'),notes:wdT('notes')})){
   const label=document.createElement('label'),i=document.createElement('input');
   label.textContent=title;i.name='_search_'+key;i.maxLength=200;label.append(i);form.append(label)
  }
- form.insertAdjacentHTML('beforeend','<small>Поиск по всем адресным книгам</small><div><button type="reset">Сбросить</button><button type="submit">Найти</button></div>');
+ form.insertAdjacentHTML('beforeend','<small>'+wdT('search_all_books')+'</small><div><button type="reset">'+wdT('reset')+'</button><button type="submit">'+wdT('find')+'</button></div>');
  for(const child of menu.children)child.style.setProperty('display','none','important');
  menu.append(form);
  const chip=document.createElement('button');chip.className='wd-contact-chip';chip.hidden=true;bar.before(chip);
@@ -159,9 +159,9 @@ window.addEventListener('load',()=>{
  const rc=window.rcmail,menu=document.querySelector('#contact-menu ul'),wrap=document.querySelector('#contact-frame')?.parentElement;
  if(!menu||!wrap||!rc?.contact_list)return;
  const el=(tag,text='')=>{const e=document.createElement(tag);e.textContent=text;return e};
- const item=el('li'),a=el('a','Найти дубли');a.href='#';a.className='search active';a.setAttribute('role','menuitem');item.append(a);menu.prepend(item);
+ const item=el('li'),a=el('a',wdT('find_duplicates'));a.href='#';a.className='search active';a.setAttribute('role','menuitem');item.append(a);menu.prepend(item);
  const pane=el('section');pane.id='wd-dupes';pane.hidden=true;wrap.append(pane);
- const titles={email:'Почта',phone:'Телефон',name:'Имя и фамилия'};
+ const titles={email:wdT('mail'),phone:wdT('phone'),name:wdT('full_name')};
  const close=()=>{pane.hidden=true;pane.replaceChildren()};
  document.querySelector('#layout-list')?.addEventListener('click',close);
  document.querySelector('#directorylist')?.addEventListener('click',close);
@@ -172,14 +172,14 @@ window.addEventListener('load',()=>{
    const ids=rc.contact_list.get_selection();
    if(scope==='selected'&&(!ids.length||String(rc.env.source)!=='0'))return;
    for(const b of choices.children)b.classList.toggle('chosen',b.dataset.scope===scope);
-   output.replaceChildren();status.textContent='Ищу совпадения…';
+   output.replaceChildren();status.textContent=wdT('searching_matches');
    rc.http_post('plugin.wdDuplicates',{_scope:scope,_ids:scope==='book'?'':ids.join(',')},rc.set_busy(true,'loading'))
  }
  a.onclick=e=>{
    e.preventDefault();const n=String(rc.env.source)==='0'?rc.contact_list.get_selection().length:0;
-   const selected=btn('Выбранные · '+n,()=>run('selected')),book=btn('Все контакты',()=>run('book'));
+   const selected=btn(wdT('selected_n',{count:n}),()=>run('selected')),book=btn(wdT('all_contacts'),()=>run('book'));
    selected.disabled=!n;selected.dataset.scope='selected';book.dataset.scope='book';choices.replaceChildren(selected,book);
-   const h=el('h3','Поиск дублей');h.append(btn('Закрыть',close));
+   const h=el('h3',wdT('dupes_title'));h.append(btn(wdT('close'),close));
    if(document.documentElement.matches('.layout-phone,.layout-small')){document.body.append(pane);requestAnimationFrame(()=>document.querySelector('.popover-overlay')?.click())}
    else wrap.append(pane);
    pane.replaceChildren(h,choices,status,output);pane.hidden=false;run(n?'selected':'book')
@@ -192,8 +192,8 @@ window.addEventListener('load',()=>{
  }
  rc.addEventListener('plugin.wdDuplicates',data=>{
    if(pane.hidden)return;
-   status.textContent='Проверено '+data.total+' · Карточек с совпадениями '+Object.keys(data.cards).length;
-   output.replaceChildren(el('small','Совпадение не всегда означает дубль. Данные не изменены.'));
+   status.textContent=wdT('checked_cards',{total:data.total,matches:Object.keys(data.cards).length});
+   output.replaceChildren(el('small',wdT('dupes_note')));
    for(const [key,title] of Object.entries(titles)){
      const sets=data.groups.filter(g=>g[0]===key),group=el('details');
      group.append(el('summary',title+' · '+sets.length));
@@ -201,7 +201,7 @@ window.addEventListener('load',()=>{
        const entry=el('details');entry.append(el('summary',value+' · '+ids.length));
        for(const id of ids){
          const c=data.cards[id],r=el('article');
-         r.append(el('strong',c.name||'Без имени'),el('div',c.email.join(', ')),el('div',c.phone.join(', ')));entry.append(r)
+         r.append(el('strong',c.name||wdT('no_name')),el('div',c.email.join(', ')),el('div',c.phone.join(', ')));entry.append(r)
        }
        group.append(entry)
      }
@@ -214,17 +214,17 @@ window.addEventListener('load',()=>{
  const rc=window.rcmail,table=document.querySelector('#contacts-table'),view=table?.closest('.scroller'),foot=document.querySelector('#layout-list .pagenav.footer');
  if(!rc?.contact_list||!view||!foot||window!==top)return;
  const nav=document.createElement('div');nav.className='wd-stream';
- nav.innerHTML='<button type="button" aria-label="В начало списка">↑</button><span aria-live="polite"></span><button type="button">Ещё</button>';
+ nav.innerHTML='<button type="button" aria-label="'+wdT('list_start')+'">↑</button><span aria-live="polite"></span><button type="button">'+wdT('more')+'</button>';
  const [up,label,more]=nav.children;foot.append(nav);
  let page=1,total=0,token=0,pending=0,failed=false,timeout,retry;
  const near=()=>view.clientHeight&&view.scrollHeight-view.scrollTop-view.clientHeight<320;
  function paint(){
    const n=table.querySelectorAll('tr.contact').length;
    foot.classList.add('wd-streaming');
-   label.textContent='Загружено '+n+(total>=n?' из '+total:'');
+   label.textContent=total>=n?wdT('loaded_of',{n:n,total:total}):wdT('loaded',{n:n});
    up.disabled=view.scrollTop<1;more.disabled=!!pending;
    more.hidden=page>=Number(rc.env.pagecount||1)||!!total&&n>=total;
-   more.textContent=pending?'Загрузка…':failed?'Повторить':'Ещё'
+   more.textContent=pending?wdT('loading'):failed?wdT('retry'):wdT('more')
  }
  function reset(){
    clearTimeout(timeout);clearTimeout(retry);page=1;pending=0;total=0;failed=false
