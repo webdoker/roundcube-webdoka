@@ -69,7 +69,8 @@ body.wd-wide #messagelist td.subject{min-height:46px}
 .wd-editor #compose-headers{background:#fff}
 .wd-editor #layout-content>.header{background:#fff!important}
 #layout #layout-menu .popover-header,#layout #layout-menu .special-buttons{background:#fff!important}
-#layout-menu #logo{content:url(webdoka.png);object-fit:contain;max-height:54px}
+#layout-menu #logo,#logo{content:url(webdoka.png);object-fit:contain;max-height:54px}
+#logo{max-height:72px}
 #layout #layout-menu .special-buttons a:not(.logout){color:#415473}
 #layout #taskmenu a.compose .inner{font-size:0}
 #layout #taskmenu a.compose .inner:after{content:"Написать";font-size:11px}
