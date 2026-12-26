@@ -1,0 +1,38 @@
+{
+    "name": "webdoka/webdoka-modern",
+    "description": "Beta skin and plugin for Roundcube 1.6.22: colored labels, address search, contact cards, and sender blocking.",
+    "keywords": [
+        "roundcube",
+        "skin",
+        "plugin",
+        "webmail",
+        "elastic"
+    ],
+    "homepage": "https://github.com/webdoker/roundcube-webdoka",
+    "license": [
+        "CC-BY-SA-3.0",
+        "GPL-3.0-or-later"
+    ],
+    "type": "roundcube-plugin",
+    "authors": [
+        {
+            "name": "Webdoka",
+            "homepage": "https://webdoka.ru/"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/webdoker/roundcube-webdoka/issues",
+        "source": "https://github.com/webdoker/roundcube-webdoka"
+    },
+    "require": {
+        "php": ">=7.4",
+        "roundcube/plugin-installer": "^0.3.0"
+    },
+    "extra": {
+        "roundcube": {
+            "min-version": "1.6.22",
+            "post-install-script": "bin/install-skin.php",
+            "post-update-script": "bin/install-skin.php"
+        }
+    }
+}

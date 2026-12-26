@@ -42,6 +42,23 @@ This is a beta.
 
 ## Installation
 
+### Composer
+
+From the Roundcube directory:
+
+```bash
+composer require webdoka/webdoka-modern
+```
+
+Composer installs the plugin and copies the skin. If the installer asks, enable the plugin. If `config/config.inc.php` was not updated, add the plugin and set the skin:
+
+```php
+$config['skin'] = 'webdoka_modern';
+$config['plugins'][] = 'webdoka_modern';
+```
+
+### Archive
+
 Copy the directories from the archive:
 
 ```text
@@ -64,4 +81,4 @@ To switch the interface language, open Settings, User Interface, and choose Russ
 
 ## License
 
-The skin is based on Elastic by Aleksander Machniak. Skin license: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Authors are listed in `skins/webdoka_modern/beta-credits.html`.
+The skin is based on Elastic by Aleksander Machniak. Skin license: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Authors are listed in `skin/beta-credits.html`.
