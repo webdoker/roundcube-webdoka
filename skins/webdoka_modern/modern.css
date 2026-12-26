@@ -1,0 +1,50 @@
+/* Webdoka Modern — presentation only, on the Webdoka Light / Elastic layout */
+:root{--ink:#1b2b47;--muted:#62718b;--wash:#f4f7fe;--line:#e6ecf5;--paper:#fff;--soft:color-mix(in srgb,var(--blue) 6%,white);--edge:0 1px 3px #253c6810}
+body,#layout{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--wash);-webkit-font-smoothing:antialiased}
+#layout :is(#layout-list,#layout-content,#layout-sidebar)>.header,body.wd-inbox #layout :is(#layout-list,#layout-sidebar)>.header,#layout .footer{background:var(--paper)!important;border-color:var(--line);color:var(--ink)}
+#layout :is(#layout-list,#layout-content){background:white;border-color:var(--line)}
+#layout #layout-sidebar,#layout #layout-menu,#layout #taskmenu{background:var(--wash);border-color:var(--line)}
+@media(min-width:1050px){
+ html.layout-large body:not(.iframe) #layout :is(#layout-list,#layout-content){border-radius:18px;box-shadow:var(--edge),0 0 0 1px var(--line);margin:9px 5px 9px 4px;height:auto;min-width:0}
+ html.layout-large #layout :is(#layout-list,#layout-content)>.header{border-radius:18px 18px 0 0}
+ html.layout-large #layout :is(#layout-list,#layout-content)>.footer{border-radius:0 0 18px 18px}
+ html.layout-large #layout #layout-sidebar>.header{background:transparent!important;border-color:transparent}
+ #layout #wd-write{border-radius:24px;background:var(--blue);box-shadow:0 4px 10px color-mix(in srgb,var(--blue) 16%,transparent);font-weight:600}
+ #layout #wd-write:hover{filter:brightness(.94)}
+ #layout #wd-width{background:var(--soft);border-radius:18px;color:var(--blue);font-weight:500;margin-inline:12px}
+ #layout #taskmenu a{border-radius:15px}
+}
+#layout #layout-sidebar .listing li>a,#layout #layout-sidebar .treelist li>a{border-radius:13px;color:var(--ink);border-color:transparent}
+#layout #layout-sidebar li.selected>a,#layout #taskmenu a.selected,#layout .listing tr.selected>td{background:var(--active)!important;color:var(--blue)!important}
+#layout #layout-sidebar li.selected>a{font-weight:600}
+#layout .listing tr:not(.selected)>td{background:var(--paper);border-color:var(--line);color:var(--ink)}
+#layout #messagelist tr:not(.selected):not(.unread)>td{background:#fff!important}
+#layout #messagelist tr.unread:not(.selected)>td{background:var(--soft)!important}
+#layout #messagelist tr td.subject .date{color:var(--muted);font-size:.86rem}
+#layout #messagelist tr td.subject .fromto{color:var(--ink)}
+#layout #messagelist tr.unread td.subject .fromto{font-weight:700}
+#layout #messagelist td:focus:not(:focus-visible){outline:none}
+#layout #layout-list .searchbar{background:#eff3fb;border-radius:22px;border:1px solid transparent}
+#layout #layout-list .searchbar:focus-within{background:white;border-color:var(--blue)}
+#layout .toolbar a.button{border-radius:11px;color:#40516b}
+@media(hover:hover){
+ #layout .toolbar a.button:not(.disabled):hover,#layout #layout-sidebar li:not(.selected)>a:hover,#layout .listing tr:not(.selected):hover>td{background:var(--soft)!important;color:var(--blue)}
+}
+#layout #message-header .subject{color:var(--ink);font-weight:650;letter-spacing:-.02em}
+#layout #message-header .header-title,#layout .footer{color:var(--muted)}
+#layout #message-header a,#layout .nav-tabs .nav-link.active{color:var(--blue)}
+body :is(.form-control,.custom-select),#layout #compose-headers{border-radius:11px;border-color:#dbe3f1;color:var(--ink)}
+body :is(.form-control,.custom-select):focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+#layout #compose-headers,.wd-compose header{background:var(--soft)}
+body :is(.btn-primary,.btn-success),#layout #compose-buttons .send{border-radius:22px;background:var(--blue);border-color:var(--blue)}
+body :is(.ui-dialog,.popover,.wd-compose){box-shadow:0 12px 42px #20345624;border:1px solid var(--line);border-radius:16px}
+body .wd-compose{border-radius:18px 18px 0 0}
+body :is(.ui-dialog-titlebar,.popover-header,.wd-compose header){border-radius:16px 16px 0 0;background:var(--wash);color:var(--ink)}
+body :is(.ui-dialog-buttonpane,.popover-body){border-radius:0 0 16px 16px}
+body.task-settings #layout legend,body.task-addressbook #layout legend{font-weight:600;color:var(--ink);font-size:1.13rem}
+body.task-settings #layout fieldset,body.task-addressbook #layout fieldset{border-color:var(--line)}
+@media(max-width:1049px){#layout #messagelist tr.message{-webkit-tap-highlight-color:transparent}#layout #taskmenu a{border-radius:14px}}
+#layout-sidebar a[href*="_wd2=1"]{display:none!important}
+#layout-sidebar #quotadisplay{color:var(--ink);font-variant-numeric:tabular-nums}
+
+#layout #compose-headers{margin-bottom:12px}

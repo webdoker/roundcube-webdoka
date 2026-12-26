@@ -1,0 +1,29 @@
+{
+  "name": "Webdoka Modern",
+  "author": "Webdoka",
+  "license": "CC BY-SA 3.0 · Авторы и лицензия",
+  "license-url": "skins/webdoka_modern/beta-credits.html",
+  "config": {
+    "supported_layouts": [
+      "widescreen"
+    ],
+    "jquery_ui_colors_theme": "bootstrap",
+    "embed_css_location": "/styles/embed.css",
+    "editor_css_location": "/styles/embed.css",
+    "dark_mode_support": false,
+    "media_browser_css_location": "none",
+    "additional_logo_types": [
+      "dark",
+      "small",
+      "small-dark"
+    ]
+  },
+  "meta": {
+    "viewport": "width=device-width, initial-scale=1.0, shrink-to-fit=no, maximum-scale=1.0",
+    "theme-color": "#f4f4f4",
+    "msapplication-navbutton-color": "#f4f4f4"
+  },
+  "extends": "elastic",
+  "version": "2.0.0-beta",
+  "credits": "Based on Elastic by Aleksander Machniak"
+}

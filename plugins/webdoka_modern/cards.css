@@ -1,0 +1,37 @@
+#directorylist .contactgroup>a[data-wd-count]::after{content:attr(data-wd-count);float:right;font:600 12px/21px system-ui;color:var(--blue);background:var(--active);border-radius:12px;padding:0 7px;margin:6px 6px 0 auto}
+.wd-fields{margin:18px 0;padding:14px;background:white;border-radius:16px;border:1px solid var(--line);color:var(--ink)}
+.wd-fields h3{font-size:15px;margin-bottom:10px}
+.wd-field{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.wd-field strong{flex:0 1 124px;font-size:13px}
+.wd-field span,.wd-field input{flex:1 1 125px;min-width:0;white-space:pre-wrap}
+.wd-field input,.wd-fields select,.wd-fields button{border:1px solid var(--line);border-radius:10px;background:var(--wash);padding:8px;color:var(--ink)}
+.wd-fields select{color:var(--blue);background:var(--active);margin-top:8px}
+.wd-fields button{color:#ae2937;cursor:pointer}
+@media(max-width:520px){.wd-field strong{flex-basis:100%}.wd-field input,.wd-fields select{min-height:44px;font-size:16px}}
+#directorylist li.contactgroup>a[data-wd-count]{position:relative;padding-right:54px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#directorylist li.contactgroup>a[data-wd-count]::after{position:absolute;right:6px;top:50%;transform:translateY(-50%);float:none;margin:0}
+.wd-contact-find{display:grid;gap:10px;padding:12px 14px 0}
+.wd-contact-find label{display:grid;gap:4px;font-size:13px;font-weight:500;margin:0}
+.wd-contact-find input{width:100%;min-width:0;border:1px solid #d5e0f3;border-radius:10px;background:white;padding:8px;color:#213452}
+.wd-contact-find>div{display:flex;gap:8px;position:sticky;bottom:0;padding:10px 0;background:white}
+.wd-contact-find button,.wd-contact-chip{border:none;background:var(--active);color:var(--blue);border-radius:11px;padding:10px;flex:1;cursor:pointer}
+.wd-contact-find button[type=submit]{background:var(--blue);color:white}
+.wd-contact-chip{flex:none;margin:6px 12px;overflow-wrap:anywhere}
+#layout-list .searchbar a.options.wd-filtered:before{color:#168448!important}
+@media(max-width:600px){.wd-contact-find input{font-size:16px}}
+#listselect-menu:has(.wd-select-all) ul.menu a{white-space:normal;height:auto;min-height:36px}
+.iframe-wrapper:has(>#wd-dupes){position:relative}
+#wd-dupes{position:absolute;inset:0;z-index:5;overflow:auto;background:white;color:var(--ink);padding:18px;overflow-wrap:anywhere}
+#wd-dupes h3{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+#wd-dupes button{background:var(--active);color:var(--blue);border:0;border-radius:12px;padding:9px 13px;margin:4px;cursor:pointer}
+#wd-dupes button.chosen{color:white;background:var(--blue)}
+#wd-dupes button:disabled{opacity:.5}
+#wd-dupes summary,#wd-dupes article{padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
+#wd-dupes details details{padding-left:12px;background:var(--wash)}
+#wd-dupes article{cursor:auto;background:white}
+#directorylist li.addressbook>a[data-wd-count]{position:relative;padding-right:54px!important}
+#directorylist li.addressbook>a[data-wd-count]::after{content:attr(data-wd-count);position:absolute;right:6px;top:50%;transform:translateY(-50%);font:600 12px/21px system-ui;color:var(--blue);background:var(--active);border-radius:12px;padding:0 7px}
+body>#wd-dupes:not([hidden]){display:block;position:fixed;inset:0;z-index:1100;padding:16px 14px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+body>#wd-dupes h3{position:sticky;top:-16px;background:white;padding-block:6px;z-index:1}
+#wd-dupes[hidden]{display:none!important}
+body>#wd-dupes:not([hidden]){z-index:1400}

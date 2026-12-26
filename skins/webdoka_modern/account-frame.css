@@ -1,0 +1,12 @@
+.wrapper>.main-sidebar,.wrapper>.main-header,.wrapper>.main-footer,.wrapper>.control-sidebar,.wrapper #sidebar-overlay{display:none!important}
+body .wrapper .content-wrapper{margin:0!important;min-height:100vh!important;background:#f4f7fe;padding:16px 0;color:#1b2b47}
+.wrapper .content-header h1{font-size:19px}
+.wrapper .card{border-radius:16px;border:1px solid #e6ecf5;box-shadow:0 2px 6px #19345608;scroll-margin-top:12px}
+.wrapper .card.wd-current{border-color:#9bbdf9}
+.wrapper .btn{border-radius:22px}
+.wrapper .form-control{border-radius:11px}
+.wrapper .content-wrapper>.content,.wrapper .content-wrapper>.content-header{padding:0 16px 12px}
+.wrapper .table{overflow-wrap:anywhere}
+.wrapper .card[hidden]{display:none!important}
+.wrapper .content-header h1{display:none}
+.wrapper .content-header:has(.alert){display:block}

@@ -1,0 +1,159 @@
+/* Webdoka Light — Roundcube Elastic */
+:root{--ink:#202124;--muted:#526079;--blue:#125bdc;--wash:#f6f9fe;--line:#e1e7f0;--active:#dceaff}
+body,#layout{color:var(--ink);background:var(--wash);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+#layout-menu,#layout-menu .popover-header,#layout-sidebar,#layout-sidebar .header,#layout-sidebar .footer,#taskmenu{background:var(--wash);color:var(--ink);border-color:var(--line)}
+#layout-menu #taskmenu a{color:#40516b;border-radius:12px;margin:3px 4px;overflow:hidden}
+#layout-menu #taskmenu a:hover,#layout-menu #taskmenu a.selected{background:var(--active);color:var(--blue)}
+#layout-menu #taskmenu a.compose,.btn.btn-primary,.btn.btn-success,#compose-buttons .send{background:var(--blue);color:white;border-color:var(--blue);border-radius:12px}
+#layout-menu #taskmenu a.compose:hover,.btn.btn-primary:hover{background:#104db8;color:white}
+#layout-menu #taskmenu a.logout{color:#b3261e}
+#layout-sidebar .username{font-weight:600;color:#25344e}
+#mailboxlist{padding:8px}
+#mailboxlist li>a{border-radius:12px;margin:2px 0;color:#25344e;min-height:36px;line-height:36px}
+#mailboxlist li>a:hover{background:#e8effa}
+#mailboxlist li.selected>a{background:var(--active);color:#103b82;font-weight:600}
+#mailboxlist li>a .unreadcount{background:#dbe5f4;color:#20406d;border-radius:12px}
+#mailboxlist li.selected>a .unreadcount{background:var(--blue);color:white}
+#layout-list,#layout-content,#layout-list .header,#layout-content .header,#layout-list .footer{background:white;border-color:var(--line)}
+#layout .header a:not(.disabled){color:#354761}
+#layout .header a:hover{color:var(--blue)}
+#layout-list .searchbar{margin:8px 12px;border:0;border-radius:16px;background:#eaf1fb;padding:3px 9px}
+#layout-list .searchbar input{background:transparent;color:var(--ink)}
+#messagelist tr>td{background:#f8faff;border-bottom:1px solid var(--line);color:var(--ink)}
+#messagelist tr.unread>td{background:white}
+#messagelist tr.unread .fromto,#messagelist tr.unread .date,#messagelist tr.unread span.subject{font-weight:700;color:#111827}
+#messagelist tr:hover>td{background:#edf4ff}
+#messagelist tr.selected>td{background:var(--active);color:#102b54}
+#messagelist td.subject span.fromto,#messagelist td.subject span.date{color:#43516a}
+#messagelist td.subject .msgicon.status.unread:before{color:var(--blue);font-size:9px}
+#messagelist span.flagged:before{color:#eaa000}
+#messagelist tr.flagged td.subject span.subject a{color:#25344e}
+#compose-content,#compose-headers,.form-control,.custom-select{border-color:var(--line);border-radius:8px}
+#compose-headers{background:#f8faff;padding:10px}
+#message-header{border-color:var(--line)}
+#message-header .subject{font-size:1.45rem;font-weight:600}
+#layout a:focus-visible,#layout button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+@media(min-width:1050px){
+html.layout-large .task-mail.action-none #layout-sidebar .header{height:auto;min-height:58px}
+#wd-write{margin:8px 12px;padding:13px;border:0;border-radius:14px;background:var(--blue);color:white;font-size:15px;font-weight:600;cursor:pointer}
+#wd-write:hover{background:#104db8}
+#wd-width{background:#edf3ff;color:#174eae;border:0;border-radius:8px;padding:7px 10px;margin:4px;white-space:nowrap;cursor:pointer}
+body.wd-wide #layout-list{flex:1 1 auto!important;width:auto!important;max-width:none!important}
+body.wd-wide #layout-content,body.wd-wide #layout-list~.gutter,body.wd-wide #layout-list~.splitter{display:none!important}
+body.wd-wide #messagelist td.subject{display:flex;flex-flow:row nowrap;align-items:center;min-height:41px;padding:5px 8px;gap:8px}
+body.wd-wide #messagelist td.subject .fromto{flex:0 0 25%;order:1;padding-left:4px;font-size:1rem}
+body.wd-wide #messagelist td.subject span.subject{order:2;flex:1;min-width:0;width:auto}
+body.wd-wide #messagelist td.subject .date,body.wd-wide #messagelist td.subject .size{order:3;margin-left:auto}
+body.wd-wide #messagelist td.flags{width:4.5em;vertical-align:middle}
+body.wd-wide #messagelist td.flags>span{display:inline-block;width:1.8em}
+}
+@media(max-width:1049px){#wd-write,#wd-width{display:none}}
+@media(min-width:1050px){
+body.wd-inbox #layout-menu #taskmenu a.compose{display:none!important}
+body.wd-inbox #wd-width{margin:0 12px 4px;line-height:20px;font-size:13px;font-weight:500}
+body.wd-inbox #wd-width:hover{background:#dceaff}
+body.wd-inbox #wd-write:before{content:'＋';margin-right:8px}
+body.wd-inbox #layout-menu .popover-header,body.wd-inbox #layout-list>.header,body.wd-inbox #layout-sidebar>.header{background:#f6f9fe!important}
+body.wd-inbox #layout-list .searchbar{margin:10px 16px;border-radius:22px;min-height:42px}
+body.wd-wide #messagelist td.subject{min-height:46px}
+}
+
+.wd-compose{position:fixed;right:24px;bottom:0;width:min(610px,94vw);height:min(685px,91vh);z-index:1010;display:flex;flex-direction:column;background:white;border-radius:15px 15px 0 0;overflow:hidden;box-shadow:0 6px 32px #24385838,0 1px 5px #21304629}
+.wd-compose.large{width:94vw;right:3vw;height:95vh}
+.wd-compose header{display:flex;align-items:center;background:#eaf2ff;color:#183558;padding:0 10px 0 18px;flex:none;height:44px}
+.wd-compose strong{flex:1;cursor:pointer;font-size:15px}
+.wd-compose button{background:transparent;color:inherit;font:20px Arial;border:0;border-radius:8px;width:32px;height:32px;cursor:pointer}
+.wd-compose button:hover{background:#d3e2fb}
+.wd-compose iframe{width:100%;border:0;flex:1;min-height:0}
+.wd-compose.mini{transform:translateY(calc(100% - 44px));width:320px;right:24px}
+.wd-editor #compose-headers{background:#fff}
+.wd-editor #layout-content>.header{background:#fff!important}
+#layout #layout-menu .popover-header,#layout #layout-menu .special-buttons{background:#fff!important}
+#layout-menu #logo{content:url(webdoka.png);object-fit:contain;max-height:54px}
+#layout #layout-menu .special-buttons a:not(.logout){color:#415473}
+#layout #taskmenu a.compose .inner{font-size:0}
+#layout #taskmenu a.compose .inner:after{content:"Написать";font-size:11px}
+#layout :is(#layout-list,#layout-content,#layout-sidebar)>.header{background:#f6f9fe!important;border-color:#e1e7f0;color:#25344e}
+:is(.task-settings,.task-addressbook) #layout-sidebar .listing{padding:8px}
+:is(.task-settings,.task-addressbook) #layout :is(#layout-sidebar,#layout-list) .listing li{border-color:transparent;border-radius:12px;margin:2px 0}
+:is(.task-settings,.task-addressbook) #layout .listing li>a{border-radius:12px;color:#293d59;padding-block:4px}
+:is(.task-settings,.task-addressbook) #layout .listing li:hover>a{background:#eaf1fc}
+:is(.task-settings,.task-addressbook) #layout .listing li.selected>a,:is(.task-settings,.task-addressbook) #layout .listing tr.selected td{color:#144da8;background:#dceaff;font-weight:600}
+:is(.task-settings,.task-addressbook) #layout-content .formcontent{background:white;color:#243651}
+:is(.task-settings,.task-addressbook) #layout :is(input.form-control,select.custom-select,textarea.form-control){border-color:#d5dfef;border-radius:9px}
+:is(.task-settings,.task-addressbook) #layout :is(input.form-control,select.custom-select,textarea.form-control):focus{border-color:#417deb;box-shadow:0 0 0 3px #e4efff}
+#layout .custom-control-input:checked~.custom-control-label:before{background-color:#125bdc;border-color:#125bdc}
+#filter-form :is(h2,h3,legend){font-size:16px;font-weight:600;color:#203658;margin:20px 0 10px}
+#filter-form .form-group{margin-bottom:14px}
+#filter-form :is(select,input[type=text]){border-radius:8px;border-color:#d5dfef}
+#layout .formbuttons .btn-primary{padding-inline:20px;border-radius:18px}
+
+html.wd-personal #layout #taskmenu a.compose,html.wd-personal #layout .btn-primary,html.wd-personal #layout .btn-success,html.wd-personal #layout .custom-control-input:checked~.custom-control-label:before{background:var(--blue)!important;border-color:var(--blue)!important}
+html.wd-personal #layout #wd-width,html.wd-personal #layout .listing li.selected>a,html.wd-personal #layout #mailboxlist li.selected>a,html.wd-personal .wd-compose header{color:var(--blue)!important;background:var(--active)!important}
+
+.skinselection:has(img[alt="webdoka_modern"]) .skinauthor::after{content:"Версия 1.0";display:block;color:#526079;font-size:12px}
+.skinselection:has(img[alt="webdoka_modern"]) .skinauthor+br{display:none}
+#layout-menu .popover-header a.wd-site-link{display:inline-flex!important;align-items:center;justify-content:center;max-width:100%;height:100%;padding:0}
+#layout-menu .popover-header a.wd-site-link #logo{width:52px;height:52px;max-width:100%;object-fit:contain}
+/* Mobile actions */
+html.layout-phone body .popover-overlay{background:rgba(22,37,62,.32)!important}
+html.layout-phone body .popover[role=tooltip]{background:var(--wash)!important;border-radius:22px 0 0 22px!important;overflow:hidden;box-shadow:-6px 0 30px #132d561a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+html.layout-phone body .popover .popover-header{background:var(--wash)!important;color:var(--ink)!important;border:0!important;padding-top:env(safe-area-inset-top,0px);height:auto;min-height:60px}
+html.layout-phone body .popover .popover-header a.button{color:var(--blue)!important;background:var(--active)!important;border-radius:22px;margin:9px 14px;padding:0 16px;line-height:42px;height:42px;font-size:15px;font-weight:600;display:inline-flex;align-items:center}
+html.layout-phone body .popover .popover-header a.button:before{color:inherit!important;font-size:15px}
+html.layout-phone body .popover .popover-body{padding-bottom:env(safe-area-inset-bottom,0px)}
+html.layout-phone body .popover .popover-body ul.menu.listing{margin:4px 10px 12px;width:auto;background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line);padding:4px}
+html.layout-phone body .popover ul.menu.listing>li{border:0;background:transparent;border-radius:12px;color:#25344e}
+html.layout-phone body .popover ul.menu.listing>li a{color:#25344e;border-radius:12px;font-size:15px;border:0}
+html.layout-phone body .popover ul.menu.listing>li a:before{color:var(--blue)}
+html.layout-phone body .popover ul.menu.listing>li :is(a.disabled,.disabled a,.dropbutton.disabled){color:#78859b!important;opacity:1!important}
+html.layout-phone body .popover ul.menu.listing>li :is(a.disabled,.disabled a):before{color:#8997af}
+html.layout-phone body .popover ul.menu.listing>li a:not(.disabled):is(:active,:focus-visible){background:var(--active);color:var(--blue)}
+html.layout-phone body .popover ul.menu.listing>li a.delete:not(.disabled),html.layout-phone body .popover ul.menu.listing>li a.delete:not(.disabled):before{color:#ba3232}
+html.layout-phone body .popover .popover-header a.button{width:fit-content!important;max-width:calc(100% - 28px);box-sizing:border-box;min-height:44px}
+html.layout-phone body .popover .popover-header a.button:before{line-height:1!important;height:1em!important;margin:0 8px 0 0!important}
+
+/* Reserve both horizontal margins inside the navigation rail. */
+html.layout-large #layout-menu{width:86px;flex:0 0 86px}
+html.layout-large #layout-menu #taskmenu{width:100%}
+html.layout-large #layout-menu #taskmenu a{box-sizing:border-box;width:calc(100% - 8px);margin-inline:4px}
+
+.wd-links,.wd-mask{display:none}
+html.layout-phone .wd-mobile-nav #messagelist-header .folders{display:none!important}
+html.layout-phone .wd-mobile-nav #layout-sidebar:not(.hidden){position:fixed;inset:0 auto 0 0;width:min(330px,88vw)!important;max-width:88vw!important;display:flex;flex-direction:column;z-index:1101;border-radius:0 22px 22px 0;overflow:hidden;background:var(--wash);animation:wd-open .18s ease-out}
+html.layout-phone .wd-mobile-nav #layout-sidebar:not(.hidden)~.wd-mask{display:block;position:fixed;inset:0;width:100%;height:100%;background:#17294259;border:0;z-index:1100}
+html.layout-phone .wd-mobile-nav #layout-sidebar:not(.hidden)~#layout-list.hidden{display:flex!important}
+html.layout-phone .wd-mobile-nav #layout-sidebar #wd-write{display:block;flex:none;margin:8px 14px;padding:13px;border:0;border-radius:16px;background:var(--blue);font-size:16px;font-weight:600;color:white}
+html.layout-phone #wd-write:before{content:'＋';margin-right:8px}
+html.layout-phone .wd-mobile-nav #folderlist-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+html.layout-phone .wd-mobile-nav .wd-links{display:grid;grid-template-columns:1fr 1fr;padding:6px 12px max(8px,env(safe-area-inset-bottom));gap:4px;background:white;flex:none}
+.wd-links button{border:0;border-radius:12px;background:var(--wash);color:var(--blue);font-size:15px;min-height:44px;font-weight:600}
+.wd-links .wd-mailu,.wd-links .wd-logout{font-size:13px;background:white;color:#526079}
+@keyframes wd-open{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){html.layout-phone .wd-mobile-nav #layout-sidebar:not(.hidden){animation:none}}
+
+/* Compact task drawer close control */
+html.layout-phone body .popover-header:has(.wd-site-link,#logo) {
+ position:relative;
+}
+html.layout-phone body :is(#layout-menu,.popover) .popover-header:has(.wd-site-link,#logo) > a.button.icon.cancel {
+ position:absolute!important;right:8px!important;left:auto!important;top:calc(50% + env(safe-area-inset-top,0px) / 2)!important;transform:translateY(-50%)!important;
+ display:grid!important;place-items:center!important;flex:none!important;
+ width:44px!important;min-width:44px!important;height:44px!important;
+ margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;
+ background:radial-gradient(circle,var(--active) 16px,transparent 17px)!important;
+}
+html.layout-phone body :is(#layout-menu,.popover) .popover-header:has(.wd-site-link,#logo) > a.button.icon.cancel::before {
+ margin:0!important;width:1em!important;text-align:center!important;
+}
+
+html.layout-phone body.task-addressbook #layout-list a.button.wd-groups {
+ display:flex!important;align-items:center;justify-content:center;flex:0 0 auto!important;
+ width:auto!important;min-width:0!important;height:44px!important;margin:auto 0!important;
+ padding:0 9px!important;color:var(--blue)!important;
+}
+html.layout-phone body.task-addressbook #layout-list a.button.wd-groups::before{display:none!important}
+html.layout-phone body.task-addressbook #layout-list a.button.wd-groups span.inner{
+ display:block!important;position:static!important;width:auto!important;height:auto!important;clip:auto!important;clip-path:none!important;
+ font:600 13px/32px system-ui!important;text-indent:0!important;
+}

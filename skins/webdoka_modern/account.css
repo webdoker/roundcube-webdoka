@@ -1,0 +1,22 @@
+#layout #taskmenu a.mailu,#layout #taskmenu a[href*="/admin"],#layout .wd-links .wd-mailu{display:none!important}
+#layout .wd-links .wd-logout{grid-column:1/-1}
+#layout .wd-account{padding:10px 8px 26px;margin:0}
+#layout .wd-account h2{font:600 13px/1.5 system-ui;color:var(--muted);margin:6px 12px}
+#layout .wd-account a{display:flex;align-items:center;gap:12px;padding:10px 12px;color:var(--ink);border-radius:13px;font-size:14px;min-height:42px}
+#layout .wd-account a:is(:hover,:focus-visible){background:var(--active);color:var(--blue);text-decoration:none}
+
+#layout .wd-account a[aria-current]{background:var(--active);color:var(--blue);font-weight:600}
+#layout .wd-account svg{flex:none}
+#layout #settings-menu .wd-mailbox a:before{content:"\f0e0"}
+#layout #wd-account-frame{display:block;width:100%;height:100%;border:0;background:var(--wash)}
+#layout-list:has(.wd-account) .header-title,#layout-content:has(#wd-account-frame) .header-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wd-account-back{display:none}
+:is(.layout-small,.layout-phone) #layout .wd-account-back{display:block;color:var(--blue);background:transparent;font:24px/44px system-ui;border:none;width:44px;flex:none;padding:0}
+:is(.layout-small,.layout-phone) #layout .wd-account-back+a{display:none!important}
+:is(.layout-small,.layout-phone) body[data-wd-step] #layout>:is(#layout-list,#layout-content,#layout-sidebar){display:none!important}
+:is(.layout-small,.layout-phone) body[data-wd-step="list"] #layout>#layout-list#layout-list,
+:is(.layout-small,.layout-phone) body[data-wd-step="content"] #layout>#layout-content#layout-content,
+:is(.layout-small,.layout-phone) body[data-wd-step="sidebar"] #layout>#layout-sidebar#layout-sidebar{display:flex!important;visibility:visible!important}
+body:is(.task-settings,.task-addressbook) #layout #layout-menu #taskmenu a.compose{display:none!important}
+#layout .header:has(.wd-account-back) .header-title{pointer-events:none}
+#layout .header .wd-account-back{position:relative;z-index:3;cursor:pointer}
