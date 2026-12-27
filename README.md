@@ -1,5 +1,7 @@
 # Webdoka Modern
 
+**English** | [Русский](README.ru.md)
+
 Beta skin and plugin for Roundcube 1.6.22.
 
 Install the `webdoka_modern` skin and the `webdoka_modern` plugin together. The plugin enables the Modern interface, colored labels, address search, contact cards, and sender blocking.
@@ -87,14 +89,6 @@ A separate installer puts Mailu, Roundcube, and this skin on a clean Ubuntu serv
 - Case page: https://webdoka.ru/cases/servisy/webdoka-modern/
 - Installer: https://github.com/webdoker/webdoka-mail-installer
 - Archive: https://webdoka.ru/downloads/webdoka-mail-installer-1.0.0-beta.zip
-
-## Установщик почтового сервера
-
-Отдельный установщик ставит Mailu, Roundcube и этот скин на чистый Ubuntu. Он спрашивает только пароль администратора и сначала поднимает `example.com`. Перенос писем и смена MX в установщик не входят.
-
-- Кейс: https://webdoka.ru/cases/servisy/webdoka-modern/
-- Установщик: https://github.com/webdoker/webdoka-mail-installer
-- Архив: https://webdoka.ru/downloads/webdoka-mail-installer-1.0.0-beta.zip
 
 ## License
 
