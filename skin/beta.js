@@ -1468,6 +1468,19 @@ window.addEventListener('load', () => {
       continue;
     }
     if (!source && key !== 'labels') continue;
+    if (key === 'markmessage') {
+      const b = button(bulk,wdT('mark_unread'),0xf0e0);
+      b.dataset.action = key;
+      b.onclick = () => {
+        const next = readAction();
+        if (!rc.busy && next) {
+          rc.mark_message(next);
+          sync();
+        }
+      };
+      controls.push({source,b,key});
+      continue;
+    }
     const b = button(bulk,title,icon);
     b.dataset.action = key;
     controls.push({source,b,key});
@@ -1486,11 +1499,33 @@ window.addEventListener('load', () => {
         };
       }
   }
+  function readAction() {
+    const ids = list.get_selection();
+    if (!ids.length) return null;
+    if (rc.select_all_mode) return 'unread';
+    for (const id of ids) {
+      const row = list.rows[id];
+      const unread = !!(row && (row.unread || row.obj?.classList.contains('unread')));
+      if (!unread) return 'unread';
+    }
+    return 'read';
+  }
   function sync() {
     const n = list.get_selection().length;
     for (const {source,b,key,index} of controls) {
       if (index !== undefined) {
         b.disabled = !blockTarget(index);
+        continue;
+      }
+      if (key === 'markmessage') {
+        const next = readAction();
+        const unreadAction = next !== 'read';
+        const title = unreadAction ? wdT('mark_unread') : wdT('mark_read');
+        b.title = title;
+        b.setAttribute('aria-label',title);
+        b.textContent = String.fromCodePoint(unreadAction ? 0xf0e0 : 0xf2b6);
+        b.hidden = !!source && (source.hidden || source.matches('.hidden') || source.style.display === 'none');
+        b.disabled = !n || !next;
         continue;
       }
       b.hidden = !!source && (source.hidden || source.matches('.hidden') || source.style.display === 'none');
@@ -1501,6 +1536,8 @@ window.addEventListener('load', () => {
   frame?.addEventListener('load',sync);
   list.addEventListener('select',sync);
   rc.addEventListener('listupdate',sync);
+  rc.addEventListener('aftermark',sync);
+  new MutationObserver(sync).observe(table,{subtree:true,attributes:true,attributeFilter:['class']});
   const toolbar = document.querySelector('#toolbar-menu');
   if (toolbar) new MutationObserver(sync).observe(toolbar,{subtree:true,attributes:true,attributeFilter:['class','style']});
   sync();

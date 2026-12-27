@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const menu=document.querySelector('#settings-menu');
  if(!menu)return;
- const mailuLink=document.querySelector('#taskmenu a.mailu, #taskmenu a[href*="/admin"]');
+ const mailuLink=document.querySelector('#taskmenu a.mailu, #taskmenu a.button-mailu, #taskmenu a[href*="/admin"]');
  if(!mailuLink)return;
  const adminRoot=(()=>{
    try{
@@ -125,6 +125,28 @@ document.addEventListener('DOMContentLoaded',()=>{
      section.firstElementChild.click();
    }
  },{once:true});
+});
+
+window.addEventListener('load',()=>{
+ setTimeout(()=>{
+  const menu=document.querySelector('#settings-menu');
+  if(!menu||menu.querySelector('.wd-mailu-settings'))return;
+  const mailuLink=document.querySelector('#taskmenu a.mailu, #taskmenu a.button-mailu, #taskmenu a[href*="/admin"]');
+  if(!mailuLink)return;
+  let href='/admin/';
+  try{
+    const path=new URL(mailuLink.getAttribute('href')||'/admin/',location.href).pathname;
+    const at=path.indexOf('/admin');
+    href=(at>=0?path.slice(0,at+6):'/admin')+'/';
+  }catch{}
+  const li=document.createElement('li');
+  li.className='wd-mailu-settings';
+  const a=document.createElement('a');
+  a.href=href;
+  a.innerHTML='<span>'+wdT('mailu_settings')+'</span>';
+  li.append(a);
+  menu.append(li);
+ },0);
 });
 
 document.addEventListener('DOMContentLoaded',()=>{

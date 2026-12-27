@@ -36,7 +36,8 @@ Mailbox settings, when Mailu is installed:
 
 - Roundcube 1.6.22 and the Elastic theme. Contact search replaces handlers only for this build. On another version, Roundcube keeps the stock search.
 - The `managesieve` plugin, if you need sender blocking and labels through filters. The connection expects ManageSieve over TLS.
-- For the Mailbox section, a Mailu admin panel at `/admin/`. Without Mailu, that section stays hidden and the rest of the mail UI still works. Mailu pages use the language selected in Mailu.
+- For the Mailbox section and the Mailu settings link, a Mailu admin panel at `/admin/`. Without Mailu, that section and the link stay hidden and the rest of the mail UI still works. Mailu pages use the language selected in Mailu. The Mailu settings link is in Settings, under Labels.
+- With a message selected, the envelope button marks it unread or read again. The labels button stays next to it.
 
 This is a beta.
 
