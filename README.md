@@ -86,7 +86,7 @@ To switch the interface language, open Settings, User Interface, and choose Russ
 
 A separate installer puts Mailu, Roundcube, and this skin on a clean Ubuntu server. It asks only for the admin password and starts with `example.com`. Mail migration and MX cutover are not included.
 
-- Case page: https://webdoka.ru/cases/servisy/webdoka-modern/
+- Case page: https://webdoka.com/cases/webdoka-modern/
 - Installer: https://github.com/webdoker/webdoka-mail-installer
 - Archive: https://webdoka.ru/downloads/webdoka-mail-installer-1.0.0-beta.zip
 
