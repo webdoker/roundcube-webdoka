@@ -135,7 +135,7 @@ function wdLogoURL(){
  const close=side.querySelector('.back-list-button'),mask=document.createElement('button'),foot=document.createElement('div');
  mask.type='button';mask.className='wd-mask';mask.setAttribute('aria-label',wdT('close_menu'));
  foot.className='wd-links';
- for(const [key,label] of [['contacts',wdT('contacts')],['settings',wdT('settings')],['mailu','Mailu'],['logout',wdT('logout')]]){
+ for(const [key,label] of [['contacts',wdT('contacts')],['settings',wdT('settings')],['wd-admin',wdT('admin')],['logout',wdT('logout')]]){
  const target=$('#taskmenu a.'+key);if(!target)continue;
  const b=document.createElement('button');b.type='button';b.textContent=label;b.className='wd-'+key;
  b.onclick=()=>{close.click();target.click()};foot.append(b);

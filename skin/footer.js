@@ -1,3 +1,17 @@
+(function addAdminLink(){
+ if(window!==top)return;
+ const menu=document.querySelector('#taskmenu');
+ const mailuLink=menu?.querySelector('a.button-mailu, a.mailu, a[href*="/admin"]');
+ if(!menu||!mailuLink||menu.querySelector('a.wd-admin'))return;
+ const link=document.createElement('a');
+ link.className='wd-admin';
+ link.href=mailuLink.href;
+ link.title=wdT('admin');
+ link.innerHTML='<span class="inner">'+wdT('admin')+'</span>';
+ const folders=menu.querySelector('a.wd-folders');
+ const contacts=menu.querySelector('a.contacts, a.addressbook');
+ (folders||contacts||mailuLink).after(link);
+})();
 document.addEventListener('DOMContentLoaded',()=>{
  const menu=document.querySelector('#taskmenu'),group=menu?.querySelector('.special-buttons'),settings=menu?.querySelector('a.settings');
  if(!group||!settings)return;
@@ -111,6 +125,8 @@ window.addEventListener('load',()=>{
    link.title=wdT('manage_folders');link.innerHTML='<span class="inner">'+wdT('folders')+'</span>';
    if(rc.env.task==='settings'&&rc.env.action==='folders')link.setAttribute('aria-current','page');
    contacts.after(link);
+   const admin=document.querySelector('#taskmenu a.wd-admin');
+   if(admin)link.after(admin);
  }
  const bar=document.querySelector('#wd-reader-actions');
  if(!bar)return;

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
-version="${1:-2.0.1-beta}"
+version="${1:-2.0.2-beta}"
 stage="$(mktemp -d)"
 out="$root/webdoka-modern-${version}.zip"
 

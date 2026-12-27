@@ -24,6 +24,6 @@
     "msapplication-navbutton-color": "#f4f4f4"
   },
   "extends": "elastic",
-  "version": "2.0.0-beta",
+  "version": "2.0.2-beta",
   "credits": "Based on Elastic by Aleksander Machniak"
 }
