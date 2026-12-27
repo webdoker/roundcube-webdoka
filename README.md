@@ -80,6 +80,22 @@ After login, open Settings and the appearance section to change the color and lo
 
 To switch the interface language, open Settings, User Interface, and choose Russian or English.
 
+## Mail server installer
+
+A separate installer puts Mailu, Roundcube, and this skin on a clean Ubuntu server. It asks only for the admin password and starts with `example.com`. Mail migration and MX cutover are not included.
+
+- Case page: https://webdoka.ru/cases/servisy/webdoka-modern/
+- Installer: https://github.com/webdoker/webdoka-mail-installer
+- Archive: https://webdoka.ru/downloads/webdoka-mail-installer-1.0.0-beta.zip
+
+## Установщик почтового сервера
+
+Отдельный установщик ставит Mailu, Roundcube и этот скин на чистый Ubuntu. Он спрашивает только пароль администратора и сначала поднимает `example.com`. Перенос писем и смена MX в установщик не входят.
+
+- Кейс: https://webdoka.ru/cases/servisy/webdoka-modern/
+- Установщик: https://github.com/webdoker/webdoka-mail-installer
+- Архив: https://webdoka.ru/downloads/webdoka-mail-installer-1.0.0-beta.zip
+
 ## License
 
 The skin is based on Elastic by Aleksander Machniak. Skin license: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Authors are listed in `skin/beta-credits.html`.
