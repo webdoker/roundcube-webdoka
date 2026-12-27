@@ -31,7 +31,6 @@ $labels['next_message'] = 'Next message';
 $labels['prev_message'] = 'Previous message';
 $labels['manage_folders'] = 'Manage folders';
 $labels['folders'] = 'Folders';
-$labels['admin'] = 'Admin';
 $labels['float_window'] = 'Open in a floating window';
 $labels['dock_under'] = 'Return under the message';
 $labels['mailbox'] = 'Mailbox';

@@ -106,8 +106,6 @@ html[lang^="ru"] #layout #layout-sidebar #quotadisplay:before{content:"Хран�
 
 #taskmenu a.wd-folders:before{content:"\f07b";font-family:"Icons","Font Awesome 5 Free";font-weight:900}
 #taskmenu a.wd-folders[aria-current]{background:var(--active);color:var(--blue)}
-#taskmenu a.wd-admin:before{content:"\f013";font-family:"Icons","Font Awesome 5 Free";font-weight:900}
-#taskmenu a.wd-admin:is(:hover,:focus-visible){background:var(--active);color:var(--blue)}
 #wd-dock.wd-inline{
  left:var(--editor-left);right:auto;bottom:var(--editor-bottom);
  width:var(--editor-width);height:calc(var(--editor-height) - 10px);

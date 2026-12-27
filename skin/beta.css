@@ -69,13 +69,13 @@ html:is(.layout-large,.layout-normal) #layout-content .header .toolbar>li.wt-ite
 html:is(.layout-large,.layout-normal) #layout-content .header .toolbar{white-space:nowrap}
 
 /* Icon-only desktop task rail. Keep the names accessible. */
-html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin) {
+html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders) {
  display:flex;align-items:center;justify-content:center;padding:0;width:36px;height:36px;min-height:36px;margin:0 auto;border-radius:12px;
 }
-html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin)::before {
+html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders)::before {
  margin:0;padding:0;line-height:1;width:auto;height:auto;
 }
-html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin) .inner {
+html:is(.layout-large,.layout-normal) #layout #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders) .inner {
  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
 
@@ -256,14 +256,14 @@ body.task-addressbook .addfield select.addfieldmenu{min-height:44px}
 .wb-confirm label{font-size:13px;line-height:1.35}
 .wb-confirm label input{flex:none}
 @media(min-width:1050px){
-html.layout-large #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin){box-sizing:border-box;flex-direction:row;flex:none;max-width:none!important;width:calc(100% - 16px)!important;height:40px!important;margin:0 auto 7px!important;justify-content:flex-start;padding:0 12px!important;gap:12px;border-radius:20px!important;font-size:14px}
-html.layout-large #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin)::before{width:20px;text-align:center;font-size:18px}
-html.layout-large body #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin){width:40px!important;justify-content:center;padding:0!important;gap:0}
+html.layout-large #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders){box-sizing:border-box;flex-direction:row;flex:none;max-width:none!important;width:calc(100% - 16px)!important;height:40px!important;margin:0 auto 7px!important;justify-content:flex-start;padding:0 12px!important;gap:12px;border-radius:20px!important;font-size:14px}
+html.layout-large #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders)::before{width:20px;text-align:center;font-size:18px}
+html.layout-large body #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders){width:40px!important;justify-content:center;padding:0!important;gap:0}
 html.layout-large #layout #layout-menu #taskmenu .special-buttons{gap:6px}
 }
 @media(min-width:1050px){
 html.layout-large body #layout #layout-menu #taskmenu{padding-top:13px!important}
-html.layout-large body #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin)::before{flex:0 0 24px!important;width:24px!important;text-align:center;line-height:20px!important;height:20px!important}
+html.layout-large body #layout #layout-menu #taskmenu>a:is(.mail,.contacts,.addressbook,.wd-folders)::before{flex:0 0 24px!important;width:24px!important;text-align:center;line-height:20px!important;height:20px!important}
 }
 .wb-results{container-type:inline-size;color:var(--ink);font:14px/1.4 system-ui;width:100%;min-width:0}
 .iframe-wrapper>.wb-results{height:100%;overflow:auto;background:white}
@@ -615,7 +615,7 @@ html:not(.wd-compact-editor) body.action-compose #layout #layout-content .conten
   html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-menu #taskmenu .special-buttons {
     position:fixed;bottom:var(--nav-bottom,84px);left:0;border-top:1px solid var(--line);box-sizing:border-box;
   }
-  html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin,.settings,.about,.logout) {
+  html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.settings,.about,.logout) {
     margin:0!important;width:40px!important;height:40px!important;flex:none;border-radius:50%!important;
   }
   html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-sidebar #wd-write {margin-top:calc(var(--nav-height) + 2px)!important}
@@ -623,7 +623,7 @@ html:not(.wd-compact-editor) body.action-compose #layout #layout-content .conten
   html.layout-large #layout.wd-storage #layout-sidebar.wd-narrow:not(.wd-peek) .wd-newtab {display:none!important}
   html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-sidebar.wd-narrow:not(.wd-peek) #quotadisplay:before {display:none!important}
   html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav) #layout-sidebar.wd-narrow:not(.wd-peek) #quotadisplay .count {grid-area:2/1/3/3;justify-self:center}
-  html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav):not(:has(#layout-sidebar.wd-narrow:not(.wd-peek))) #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin,.settings,.about,.logout) {
+  html.layout-large :is(body.wd-inbox #layout.wd-storage, body #layout.wd-section-nav):not(:has(#layout-sidebar.wd-narrow:not(.wd-peek))) #layout-menu #taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.settings,.about,.logout) {
     margin-inline:auto!important;
   }
   html.layout-large #layout.wd-section-nav {--nav-bottom:0px}

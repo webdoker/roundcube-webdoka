@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const menu=document.querySelector('#settings-menu');
  if(!menu)return;
- const mailuLink=document.querySelector('#taskmenu a.wd-admin, #taskmenu a.mailu, #taskmenu a.button-mailu, #taskmenu a[href*="/admin"]');
+ const mailuLink=document.querySelector('#taskmenu a.mailu, #taskmenu a[href*="/admin"]');
  if(!mailuLink)return;
  const adminRoot=(()=>{
    try{

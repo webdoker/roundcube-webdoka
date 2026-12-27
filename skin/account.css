@@ -1,4 +1,4 @@
-#layout #taskmenu a.mailu,#layout #taskmenu a.button-mailu,#layout #taskmenu a[href*="/admin"]:not(.wd-admin),#layout .wd-links .wd-mailu{display:none!important}
+#layout #taskmenu a.mailu,#layout #taskmenu a[href*="/admin"],#layout .wd-links .wd-mailu{display:none!important}
 #layout .wd-links .wd-logout{grid-column:1/-1}
 #layout .wd-account{padding:10px 8px 26px;margin:0}
 #layout .wd-account h2{font:600 13px/1.5 system-ui;color:var(--muted);margin:6px 12px}

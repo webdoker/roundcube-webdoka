@@ -581,7 +581,7 @@ window.addEventListener('load',()=>{
       settings.removeAttribute(attr);
     }
   }
- for(const a of document.querySelectorAll('#taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders,.wd-admin)')){
+ for(const a of document.querySelectorAll('#taskmenu a:is(.mail,.contacts,.addressbook,.wd-folders)')){
    const name=a.querySelector('.inner')?.textContent.trim();
    if(name){a.title=name;a.setAttribute('aria-label',name)}
  }

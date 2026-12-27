@@ -31,7 +31,6 @@ $labels['next_message'] = 'Следующее письмо';
 $labels['prev_message'] = 'Предыдущее письмо';
 $labels['manage_folders'] = 'Управление папками';
 $labels['folders'] = 'Папки';
-$labels['admin'] = 'Админка';
 $labels['float_window'] = 'Открыть в плавающем окне';
 $labels['dock_under'] = 'Вернуть под письмо';
 $labels['mailbox'] = 'Почтовый ящик';
